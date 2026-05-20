@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موسوعة التسويق الشاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07070f;
+  --surface: #0e0e1c;
+  --card: #13131f;
+  --card2: #181828;
+  --border: #252540;
+  --border2: #1e1e35;
+  --a1: #7c6fff;
+  --a2: #ff6b8a;
+  --a3: #00e5a0;
+  --a4: #ffb547;
+  --a5: #00d4ff;
+  --a6: #ff5e62;
+  --text: #eeeef8;
+  --muted: #7777a0;
+  --muted2: #55557a;
+  --gold: #ffc107;
+  --glow1: rgba(124,111,255,0.15);
+  --glow2: rgba(255,107,138,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;overflow-x:hidden;}
+
+/* ─── NOISE OVERLAY ─── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4;}
+
+/* ─── HERO ─── */
+.hero{position:relative;padding:70px 40px 55px;text-align:center;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% -10%,#1e1a4a,transparent);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border2) 1px,transparent 1px),linear-gradient(90deg,var(--border2) 1px,transparent 1px);background-size:40px 40px;opacity:.3;}
+.hero-glow{position:absolute;width:600px;height:300px;border-radius:50%;background:radial-gradient(ellipse,rgba(124,111,255,.12),transparent 70%);top:-100px;left:50%;transform:translateX(-50%);pointer-events:none;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(124,111,255,.18),rgba(255,107,138,.12));border:1px solid rgba(124,111,255,.35);border-radius:30px;padding:7px 20px;font-size:11px;letter-spacing:2px;color:var(--a1);margin-bottom:22px;font-weight:700;text-transform:uppercase;position:relative;z-index:1;}
+.hero h1{font-family:'Tajawal',sans-serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.1;margin-bottom:16px;position:relative;z-index:1;background:linear-gradient(135deg,#fff 20%,var(--a1) 55%,var(--a2) 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:1rem;color:var(--muted);max-width:600px;margin:0 auto 36px;line-height:1.9;position:relative;z-index:1;}
+.hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;position:relative;z-index:1;}
+.hs{text-align:center;}
+.hs-num{font-family:'Tajawal',sans-serif;font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--a1),var(--a5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.hs-label{font-size:.75rem;color:var(--muted);margin-top:4px;letter-spacing:.5px;}
+
+/* ─── TABS ─── */
+.tabs-wrap{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);}
+.tabs{display:flex;gap:4px;padding:14px 30px;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:9px 18px;border-radius:25px;border:1px solid transparent;background:transparent;color:var(--muted);font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .22s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.tab:hover{color:var(--text);border-color:var(--border);}
+.tab.on{background:var(--a1);border-color:var(--a1);color:#fff;box-shadow:0 0 22px rgba(124,111,255,.4);}
+
+/* ─── LAYOUT ─── */
+.wrap{max-width:1280px;margin:0 auto;padding:36px 30px;}
+.sec{display:none;animation:fu .35s ease;}
+.sec.on{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sec-head{margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.sec-head h2{font-family:'Tajawal',sans-serif;font-size:1.7rem;font-weight:800;display:flex;align-items:center;gap:12px;}
+.sec-head p{color:var(--muted);margin-top:8px;font-size:.9rem;line-height:1.8;max-width:700px;}
+
+/* ─── SEARCH ─── */
+.search-box{position:relative;margin-bottom:26px;}
+.search-box input{width:100%;padding:14px 50px 14px 22px;background:var(--card);border:1px solid var(--border);border-radius:14px;color:var(--text);font-family:'Cairo',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s;}
+.search-box input:focus{border-color:var(--a1);box-shadow:0 0 0 3px rgba(124,111,255,.08);}
+.search-box input::placeholder{color:var(--muted2);}
+.si{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.1rem;}
+
+/* ─── TERM CARDS ─── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:13px;}
+.tcard{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:16px 18px;display:flex;align-items:flex-start;gap:14px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.tcard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--tc-g1,rgba(124,111,255,.04)),transparent);opacity:0;transition:opacity .22s;}
+.tcard:hover{border-color:var(--tc-c,var(--a1));transform:translateY(-3px);box-shadow:0 10px 35px rgba(0,0,0,.35);}
+.tcard:hover::after{opacity:1;}
+.tcard::before{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;border-radius:0 16px 16px 0;background:var(--tc-c,var(--a1));}
+.ticon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;background:var(--tc-bg,rgba(124,111,255,.14));}
+.ten{font-family:'Tajawal',sans-serif;font-size:.96rem;font-weight:700;color:#fff;direction:ltr;text-align:left;}
+.tar{font-size:.8rem;color:var(--a5);margin-top:3px;font-weight:600;}
+.tdesc{font-size:.76rem;color:var(--muted);margin-top:5px;line-height:1.65;}
+.tclick{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.7rem;color:var(--muted2);opacity:0;transition:opacity .2s;}
+.tcard:hover .tclick{opacity:1;}
+
+/* ─── MODAL ─── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:24px;width:100%;max-width:760px;max-height:90vh;overflow-y:auto;position:relative;transform:scale(.93) translateY(20px);transition:transform .3s;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.overlay.open .modal{transform:scale(1) translateY(0);}
+.modal::-webkit-scrollbar{width:5px;}
+.modal::-webkit-scrollbar-track{background:transparent;}
+.modal::-webkit-scrollbar-thumb{background:var(--border);}
+.modal-top{padding:28px 28px 0;position:sticky;top:0;background:var(--surface);z-index:10;border-bottom:1px solid var(--border);padding-bottom:20px;}
+.modal-close{position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--card2);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-close:hover{background:var(--a2);color:#fff;border-color:var(--a2);}
+.modal-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:700;margin-bottom:12px;border:1px solid;}
+.modal-en{font-family:'Tajawal',sans-serif;font-size:2rem;font-weight:900;direction:ltr;text-align:right;margin-bottom:6px;}
+.modal-ar{font-size:1rem;color:var(--a5);font-weight:700;margin-bottom:4px;}
+.modal-body{padding:24px 28px;}
+.m-block{margin-bottom:24px;}
+.m-block h4{font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--text);}
+.m-block p,.m-block li{font-size:.88rem;color:var(--muted);line-height:1.85;}
+.m-block ul{padding-right:20px;}
+.m-block li{margin-bottom:6px;}
+.highlight-box{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-top:10px;}
+.highlight-box p{font-size:.86rem;line-height:1.85;color:var(--text);}
+.example-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.example-tag{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:.8rem;color:var(--text);}
+.formula-box{background:rgba(124,111,255,.08);border:1px solid rgba(124,111,255,.2);border-radius:12px;padding:14px 18px;font-family:monospace;font-size:.9rem;direction:ltr;text-align:center;color:var(--a1);margin-top:10px;font-weight:700;}
+.tip-box{background:linear-gradient(135deg,rgba(0,229,160,.07),rgba(0,212,255,.05));border:1px solid rgba(0,229,160,.2);border-radius:12px;padding:14px 18px;margin-top:10px;}
+.tip-box p{font-size:.84rem;color:var(--a3);line-height:1.8;}
+.warn-box{background:rgba(255,107,138,.06);border:1px solid rgba(255,107,138,.2);border-radius:12px;padding:14px 18px;margin-top:10px;}
+.warn-box p{font-size:.84rem;color:var(--a2);line-height:1.8;}
+.bizz-box{background:linear-gradient(135deg,rgba(255,181,71,.07),rgba(255,94,98,.05));border:1px solid rgba(255,181,71,.25);border-radius:14px;padding:18px 20px;margin-top:10px;}
+.bizz-box h5{font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:700;color:var(--a4);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.bizz-box p,.bizz-box li{font-size:.84rem;color:var(--text);line-height:1.85;}
+.bizz-box ul{padding-right:18px;}
+.related-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.related-tag{padding:5px 14px;border-radius:20px;font-size:.76rem;font-weight:600;background:var(--card2);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;}
+.related-tag:hover{border-color:var(--a1);color:var(--a1);}
+.modal-divider{height:1px;background:var(--border);margin:20px 0;}
+
+/* ─── KPI CARDS ─── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;}
+.kpi-c{background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:22px;cursor:pointer;transition:all .25s;}
+.kpi-c:hover{transform:translateY(-5px);box-shadow:0 14px 45px rgba(0,0,0,.4);border-color:var(--a4);}
+.kpi-abbr{font-family:'Tajawal',sans-serif;font-size:2.2rem;font-weight:900;color:var(--a4);}
+.kpi-full{font-size:.75rem;color:var(--muted);direction:ltr;margin-top:2px;}
+.kpi-ar{margin-top:10px;font-size:.92rem;font-weight:700;color:var(--text);}
+.kpi-formula{margin-top:10px;padding:8px 12px;background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.15);border-radius:8px;font-size:.75rem;color:var(--a4);direction:ltr;font-family:monospace;}
+.kpi-tip{margin-top:8px;font-size:.77rem;color:var(--muted);line-height:1.6;}
+
+/* ─── FUNNEL ─── */
+.funnel-wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;}
+@media(max-width:700px){.funnel-wrap{grid-template-columns:1fr;}}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.fs{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-radius:12px;cursor:pointer;transition:transform .2s;position:relative;}
+.fs:hover{transform:scale(1.02);}
+.fs-text h4{font-family:'Tajawal',sans-serif;font-weight:700;font-size:.95rem;}
+.fs-text p{font-size:.76rem;color:rgba(255,255,255,.6);margin-top:2px;}
+.fs-num{font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:900;opacity:.35;}
+.f-arrow{font-size:1.2rem;color:var(--muted2);}
+
+/* ─── ROADMAP ─── */
+.rm{position:relative;padding-right:32px;}
+.rm::before{content:'';position:absolute;right:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--a1),var(--a2),var(--a3),var(--a4),var(--a5));}
+.rm-step{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:22px 22px 22px 22px;margin-bottom:18px;transition:all .22s;position:relative;}
+.rm-step:hover{transform:translateX(-5px);border-color:var(--sc,var(--a1));}
+.rm-dot{position:absolute;right:-26px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--sc,var(--a1));border:3px solid var(--bg);box-shadow:0 0 12px var(--sc,var(--a1));}
+.rm-phase{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--sc,var(--a1));margin-bottom:6px;}
+.rm-title{font-family:'Tajawal',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:8px;}
+.rm-desc{font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:12px;}
+.rm-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.rm-tag{padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600;background:var(--tc-bg,rgba(124,111,255,.1));color:var(--sc,var(--a1));border:1px solid rgba(124,111,255,.2);direction:ltr;}
+.rm-week{font-size:.78rem;color:var(--muted2);margin-top:10px;display:flex;align-items:center;gap:6px;}
+
+/* ─── BIZ PRINCIPLES ─── */
+.biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.biz-c{background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:22px;cursor:pointer;transition:all .25s;}
+.biz-c:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.35);}
+.biz-icon{font-size:2rem;margin-bottom:12px;}
+.biz-title{font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:8px;}
+.biz-short{font-size:.83rem;color:var(--muted);line-height:1.75;}
+.biz-law{font-size:.75rem;font-weight:700;margin-top:10px;padding:4px 12px;border-radius:20px;display:inline-block;}
+
+/* ─── QUIZ ─── */
+.quiz-wrap{max-width:680px;margin:0 auto;}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.q-num{font-size:.8rem;color:var(--muted);}
+.q-score{padding:5px 14px;background:rgba(255,181,71,.12);border-radius:20px;font-size:.82rem;font-weight:700;color:var(--a4);}
+.q-prog{height:4px;background:var(--border);border-radius:4px;margin-bottom:22px;overflow:hidden;}
+.q-prog-fill{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:4px;transition:width .4s;}
+.q-question{font-family:'Tajawal',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:22px;line-height:1.55;color:var(--a5);direction:ltr;text-align:left;}
+.q-opts{display:grid;gap:10px;}
+.q-opt{padding:13px 18px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:'Cairo',sans-serif;font-size:.88rem;text-align:right;cursor:pointer;transition:all .2s;font-weight:500;width:100%;}
+.q-opt:hover:not(:disabled){border-color:var(--a1);background:rgba(124,111,255,.07);}
+.q-opt.ok{background:rgba(0,229,160,.12);border-color:var(--a3);color:var(--a3);}
+.q-opt.no{background:rgba(255,107,138,.1);border-color:var(--a2);color:var(--a2);}
+.q-fb{margin-top:14px;padding:14px 16px;border-radius:12px;font-size:.86rem;font-weight:600;display:none;line-height:1.7;}
+.q-fb.show{display:block;}
+.q-fb.ok{background:rgba(0,229,160,.08);color:var(--a3);border:1px solid rgba(0,229,160,.18);}
+.q-fb.no{background:rgba(255,107,138,.08);color:var(--a2);border:1px solid rgba(255,107,138,.18);}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;}
+.btn-p{padding:11px 26px;border-radius:30px;border:none;background:var(--a1);color:#fff;font-family:'Cairo',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .22s;}
+.btn-p:hover{background:#6a5fe0;box-shadow:0 5px 20px rgba(124,111,255,.4);}
+.btn-g{padding:10px 20px;border-radius:30px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Cairo',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .22s;}
+.btn-g:hover{color:var(--text);border-color:var(--text);}
+
+/* ─── EQUATION ─── */
+.eq-box{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:30px;text-align:center;margin-bottom:28px;position:relative;overflow:hidden;}
+.eq-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(124,111,255,.07),transparent 65%);}
+.eq-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--a1);margin-bottom:14px;}
+.eq-main{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;direction:ltr;position:relative;z-index:1;}
+.eq-part{background:rgba(124,111,255,.1);border:1px solid rgba(124,111,255,.25);border-radius:12px;padding:12px 16px;font-size:.85rem;font-weight:700;min-width:110px;}
+.eq-part span{display:block;font-size:.72rem;color:var(--muted);font-weight:400;margin-top:3px;}
+.eq-op{font-size:1.6rem;color:var(--a1);font-weight:900;}
+.eq-res{background:linear-gradient(135deg,rgba(0,229,160,.15),rgba(0,212,255,.1));border:1px solid rgba(0,229,160,.3);border-radius:12px;padding:12px 20px;font-family:'Tajawal',sans-serif;font-weight:900;color:var(--a3);font-size:1.1rem;}
+
+/* ─── PLATFORMS ─── */
+.plat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.plat-c{background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:24px;text-align:center;cursor:pointer;transition:all .25s;}
+.plat-c:hover{transform:translateY(-5px);}
+.plat-ico{font-size:2.4rem;margin-bottom:12px;}
+.plat-name{font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:6px;direction:ltr;}
+.plat-desc{font-size:.77rem;color:var(--muted);line-height:1.6;}
+.plat-tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px;}
+.plat-tag{font-size:.68rem;padding:3px 9px;border-radius:12px;font-weight:600;}
+
+/* ─── AUDIENCE MAP ─── */
+.audience-map{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:20px 0;border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+.aud-c{padding:22px;text-align:center;border-left:1px solid var(--border);}
+.aud-c:last-child{border-left:none;}
+.aud-temp{font-size:2rem;margin-bottom:10px;}
+.aud-name{font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:6px;}
+.aud-desc{font-size:.78rem;color:var(--muted);line-height:1.65;}
+.aud-action{margin-top:12px;font-size:.77rem;font-weight:700;padding:5px 12px;border-radius:12px;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px){
+  .hero,.wrap{padding-left:18px;padding-right:18px;}
+  .tabs{padding:12px 18px;}
+  .grid{grid-template-columns:1fr;}
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+  .modal{border-radius:18px 18px 0 0;max-height:95vh;}
+  .modal-en{font-size:1.5rem;}
+  .overlay{align-items:flex-end;padding:0;}
+  .audience-map{grid-template-columns:1fr;}
+  .aud-c{border-left:none;border-top:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="badge">🧠 موسوعة تفاعلية شاملة</div>
+  <h1>موسوعة التسويق<br>ورياده الأعمال</h1>
+  <p>اضغط على أي مصطلح وهتلاقي شرح تفصيلي — أمثلة حقيقية — ربط بريادة الأعمال — وأخطاء شائعة لازم تتجنبها</p>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-num">+80</div><div class="hs-label">مصطلح تفصيلي</div></div>
+    <div class="hs"><div class="hs-num">8</div><div class="hs-label">أقسام تعليمية</div></div>
+    <div class="hs"><div class="hs-num">+50</div><div class="hs-label">مثال عملي</div></div>
+    <div class="hs"><div class="hs-num">15</div><div class="hs-label">سؤال اختبار</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab on" onclick="showTab('basics',this)">📌 الأساسيات</button>
+    <button class="tab" onclick="showTab('digital',this)">💻 الرقمي</button>
+    <button class="tab" onclick="showTab('mediabuying',this)">🎯 الميديا باير</button>
+    <button class="tab" onclick="showTab('kpis',this)">📊 الأرقام</button>
+    <button class="tab" onclick="showTab('funnel',this)">🔻 الفانل</button>
+    <button class="tab" onclick="showTab('bizz',this)">🚀 ريادة الأعمال</button>
+    <button class="tab" onclick="showTab('roadmap',this)">🗺️ خطة التعلم</button>
+    <button class="tab" onclick="showTab('quiz',this)">⚡ اختبر نفسك</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══════════════ BASICS ══════════════ -->
+<div id="basics" class="sec on">
+  <div class="sec-head">
+    <h2>📌 أساسيات التسويق</h2>
+    <p>قبل ما تتعلم أي مهارة — لازم تفهم الأساس. اضغط على أي كارت لشرح تفصيلي مع أمثلة حقيقية.</p>
+  </div>
+  <div class="eq-box">
+    <div class="eq-label">⚡ المعادلة الذهبية للتسويق</div>
+    <div class="eq-main">
+      <div class="eq-part">🎯 Right Audience<span>الجمهور الصح</span></div>
+      <div class="eq-op">+</div>
+      <div class="eq-part">💎 Strong Offer<span>عرض قوي</span></div>
+      <div class="eq-op">+</div>
+      <div class="eq-part">🎬 Great Creative<span>كريتيف جذاب</span></div>
+      <div class="eq-op">+</div>
+      <div class="eq-part">⏰ Right Timing<span>توقيت مناسب</span></div>
+      <div class="eq-op">=</div>
+      <div class="eq-res">🏆 Winning Campaign</div>
+    </div>
+  </div>
+  <div class="search-box"><input type="text" placeholder="ابحث عن مصطلح بالعربي أو الإنجليزي..." oninput="filterGrid('bg',this.value)"><span class="si">🔍</span></div>
+  <div class="grid" id="bg"></div>
+</div>
+
+<!-- ══════════════ DIGITAL ══════════════ -->
+<div id="digital" class="sec">
+  <div class="sec-head">
+    <h2>💻 التسويق الرقمي</h2>
+    <p>كل ما يخص التسويق على الإنترنت — من البحث للسوشيال للإعلانات المدفوعة.</p>
+  </div>
+  <div class="search-box"><input type="text" placeholder="ابحث..." oninput="filterGrid('dg',this.value)"><span class="si">🔍</span></div>
+  <div class="grid" id="dg"></div>
+</div>
+
+<!-- ══════════════ MEDIA BUYING ══════════════ -->
+<div id="mediabuying" class="sec">
+  <div class="sec-head">
+    <h2>🎯 الميديا باير</h2>
+    <p>الميديا باير هو الشخص اللي بيحول الفلوس لنتائج — بيشتري الإعلانات ويحسنها لتحقق أعلى عائد.</p>
+  </div>
+  <!-- Campaign Structure -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;margin-bottom:28px;">
+    <h3 style="font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:20px;text-align:center;color:var(--text);">🏗️ الهيكل الكامل للحملة الإعلانية</h3>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0;max-width:520px;margin:0 auto;">
+      <div style="background:linear-gradient(135deg,rgba(124,111,255,.2),rgba(124,111,255,.05));border:1px solid rgba(124,111,255,.35);border-radius:14px;padding:18px 28px;text-align:center;width:100%;cursor:pointer;" onclick="openModal('campaign_term')">
+        <div style="font-family:'Tajawal',sans-serif;font-weight:800;font-size:1.1rem;color:var(--a1);">📢 Campaign — الحملة</div>
+        <div style="font-size:.79rem;color:var(--muted);margin-top:4px;">بتحدد الهدف الرئيسي (مبيعات / ليدز / وعي)</div>
+      </div>
+      <div style="width:2px;height:24px;background:var(--border);"></div>
+      <div style="background:linear-gradient(135deg,rgba(255,107,138,.15),rgba(255,107,138,.03));border:1px solid rgba(255,107,138,.3);border-radius:14px;padding:18px 28px;text-align:center;width:90%;cursor:pointer;" onclick="openModal('adset_term')">
+        <div style="font-family:'Tajawal',sans-serif;font-weight:800;font-size:1.1rem;color:var(--a2);">📦 Ad Set — المجموعة الإعلانية</div>
+        <div style="font-size:.79rem;color:var(--muted);margin-top:4px;">الجمهور + الميزانية + الجدول الزمني</div>
+      </div>
+      <div style="width:2px;height:24px;background:var(--border);"></div>
+      <div style="background:linear-gradient(135deg,rgba(0,229,160,.15),rgba(0,229,160,.03));border:1px solid rgba(0,229,160,.3);border-radius:14px;padding:18px 28px;text-align:center;width:80%;cursor:pointer;" onclick="openModal('ad_term')">
+        <div style="font-family:'Tajawal',sans-serif;font-weight:800;font-size:1.1rem;color:var(--a3);">🖼️ Ad — الإعلان نفسه</div>
+        <div style="font-size:.79rem;color:var(--muted);margin-top:4px;">الصورة/الفيديو + النص + الزر</div>
+      </div>
+    </div>
+  </div>
+  <div class="search-box"><input type="text" placeholder="ابحث..." oninput="filterGrid('mg',this.value)"><span class="si">🔍</span></div>
+  <div class="grid" id="mg"></div>
+</div>
+
+<!-- ══════════════ KPIs ══════════════ -->
+<div id="kpis" class="sec">
+  <div class="sec-head">
+    <h2>📊 الأرقام والمقاييس</h2>
+    <p>الأرقام بتحكيلك الحقيقة — اضغط على أي مقياس لفهمه بعمق وتعرف إزاي تحسنه.</p>
+  </div>
+  <div class="kpi-grid" id="kpi-grid"></div>
+  <!-- Platforms -->
+  <h3 style="font-family:'Tajawal',sans-serif;font-size:1.2rem;font-weight:800;margin:36px 0 18px;display:flex;align-items:center;gap:10px;">🌐 المنصات الإعلانية الكبرى</h3>
+  <div class="plat-grid" id="plat-grid"></div>
+</div>
+
+<!-- ══════════════ FUNNEL ══════════════ -->
+<div id="funnel" class="sec">
+  <div class="sec-head">
+    <h2>🔻 الفانل ورحلة العميل</h2>
+    <p>فهم رحلة العميل هو سر الإعلانات الناجحة — كل مرحلة محتاجة رسالة مختلفة.</p>
+  </div>
+  <div class="funnel-wrap">
+    <div>
+      <h3 style="font-family:'Tajawal',sans-serif;font-size:1rem;color:var(--muted);margin-bottom:16px;">مراحل رحلة العميل</h3>
+      <div class="funnel">
+        <div class="fs" style="background:linear-gradient(135deg,rgba(124,111,255,.25),rgba(124,111,255,.08));border:1px solid rgba(124,111,255,.35);width:100%;" onclick="openModal('awareness_m')">
+          <div class="fs-text"><h4>🌟 Awareness — الوعي</h4><p>يعرفك لأول مرة</p></div><div class="fs-num">01</div>
+        </div>
+        <div class="f-arrow">↓</div>
+        <div class="fs" style="background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,212,255,.05));border:1px solid rgba(0,212,255,.3);width:90%;" onclick="openModal('interest_m')">
+          <div class="fs-text"><h4>🤔 Interest — الاهتمام</h4><p>يهتم بمحتواك</p></div><div class="fs-num">02</div>
+        </div>
+        <div class="f-arrow">↓</div>
+        <div class="fs" style="background:linear-gradient(135deg,rgba(255,181,71,.2),rgba(255,181,71,.05));border:1px solid rgba(255,181,71,.3);width:80%;" onclick="openModal('desire_m')">
+          <div class="fs-text"><h4>😍 Desire — الرغبة</h4><p>عايز المنتج</p></div><div class="fs-num">03</div>
+        </div>
+        <div class="f-arrow">↓</div>
+        <div class="fs" style="background:linear-gradient(135deg,rgba(0,229,160,.22),rgba(0,229,160,.05));border:1px solid rgba(0,229,160,.35);width:68%;" onclick="openModal('action_m')">
+          <div class="fs-text"><h4>✅ Action — الشراء</h4><p>اتخذ قرار الشراء</p></div><div class="fs-num">04</div>
+        </div>
+        <div class="f-arrow">↓</div>
+        <div class="fs" style="background:linear-gradient(135deg,rgba(255,107,138,.2),rgba(255,107,138,.04));border:1px solid rgba(255,107,138,.3);width:55%;" onclick="openModal('loyalty_m')">
+          <div class="fs-text"><h4>❤️ Loyalty — الولاء</h4><p>يرجع ويجيب ناس</p></div><div class="fs-num">05</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Tajawal',sans-serif;font-size:1rem;color:var(--muted);margin-bottom:16px;">أنواع الجمهور</h3>
+      <div class="audience-map" style="grid-template-columns:1fr;">
+        <div class="aud-c" style="background:linear-gradient(135deg,rgba(124,111,255,.08),transparent);cursor:pointer;" onclick="openModal('cold_aud')">
+          <div class="aud-temp">❄️</div>
+          <div class="aud-name" style="color:var(--a1);">Cold Audience</div>
+          <div class="aud-desc">مش عارفاك خالص — الإعلان ليه لازم يكون مرحلة تعريف</div>
+          <div class="aud-action" style="background:rgba(124,111,255,.12);color:var(--a1);">Awareness Ads</div>
+        </div>
+        <div class="aud-c" style="background:linear-gradient(135deg,rgba(255,181,71,.07),transparent);border-top:1px solid var(--border);cursor:pointer;" onclick="openModal('warm_aud')">
+          <div class="aud-temp">🌤️</div>
+          <div class="aud-name" style="color:var(--a4);">Warm Audience</div>
+          <div class="aud-desc">تفاعلوا مع محتواك أو زاروا موقعك — دلوقتي تبيعلهم</div>
+          <div class="aud-action" style="background:rgba(255,181,71,.12);color:var(--a4);">Consideration Ads</div>
+        </div>
+        <div class="aud-c" style="background:linear-gradient(135deg,rgba(255,107,138,.08),transparent);border-top:1px solid var(--border);cursor:pointer;" onclick="openModal('hot_aud')">
+          <div class="aud-temp">🔥</div>
+          <div class="aud-name" style="color:var(--a2);">Hot Audience</div>
+          <div class="aud-desc">ضافوا للكارت أو زاروا صفحة الشراء — جاهزين 100%</div>
+          <div class="aud-action" style="background:rgba(255,107,138,.12);color:var(--a2);">Conversion Ads</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ BIZZ ══════════════ -->
+<div id="bizz" class="sec">
+  <div class="sec-head">
+    <h2>🚀 التسويق وريادة الأعمال</h2>
+    <p>التسويق مش بس إعلانات — هو جزء من بناء بزنس ناجح. دي المبادئ اللي بيفكر بيها رواد الأعمال.</p>
+  </div>
+  <div class="biz-grid" id="biz-grid"></div>
+</div>
+
+<!-- ══════════════ ROADMAP ══════════════ -->
+<div id="roadmap" class="sec">
+  <div class="sec-head">
+    <h2>🗺️ خطة التعلم المنظمة</h2>
+    <p>مسار تعليمي من الصفر للاحتراف — بالترتيب الصح والوقت المقترح لكل مرحلة.</p>
+  </div>
+  <div class="rm" id="rm-steps"></div>
+</div>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<div id="quiz" class="sec">
+  <div class="sec-head">
+    <h2>⚡ اختبر نفسك</h2>
+    <p>15 سؤال بيقيسوا فهمك الحقيقي — مش حفظ — فهم.</p>
+  </div>
+  <div class="quiz-wrap">
+    <div class="qcard" id="quiz-card">
+      <div class="q-top"><span class="q-num" id="qnum">سؤال 1 من 15</span><span class="q-score" id="qscore">النتيجة: 0</span></div>
+      <div class="q-prog"><div class="q-prog-fill" id="qprog" style="width:6.67%"></div></div>
+      <div class="q-question" id="qq"></div>
+      <div class="q-opts" id="qopts"></div>
+      <div class="q-fb" id="qfb"></div>
+      <div class="q-nav">
+        <button class="btn-p" id="qnext" onclick="nextQ()" style="display:none;">التالي ←</button>
+        <button class="btn-g" onclick="restartQ()">🔄 من الأول</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div class="overlay" id="overlay" onclick="closeModalOut(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-badge" id="m-badge"></div>
+      <div class="modal-en" id="m-en"></div>
+      <div class="modal-ar" id="m-ar"></div>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════
+// DATA — TERMS WITH FULL DETAIL
+// ══════════════════════════════
+const allTerms = {
+
+basics: [
+{id:'marketing', en:'Marketing', ar:'التسويق', icon:'📣', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'الأساس', badgeC:'rgba(124,111,255,.2)', badgeBC:'rgba(124,111,255,.4)',
+ short:'إيصال المنتج الصح للشخص الصح في الوقت الصح',
+ def:'التسويق هو كل الجهود اللي بتعملها عشان تجعل الناس يعرفوا منتجك ويهتموا بيه ويشتروه. مش بس الإعلان — هو فهم الجمهور، وبناء العرض، واختيار الرسالة الصح، وإيصالها بالطريقة الصح.',
+ points:['التسويق يبدأ قبل ما تعمل المنتج — بفهم الناس محتاجين إيه','الفرق بين التسويق والإعلان: الإعلان جزء صغير من التسويق','التسويق الناجح بيخلي الناس تحسّ إن المنتج تم تصنيعه عشانهم'],
+ example:'تخيل عندك مطعم برجر. التسويق هو إنك تعرف إن جمهورك شباب 18-30 بيحب الأكل الأمريكي، وتعمل منيو بسعر مناسب وصور احترافية، وتختار انستجرام + ديليفري عشان تعملهم إعلانات وقت الجوع.',
+ tip:'أهم قاعدة في التسويق: "الناس مش بتشتري منتجات، بتشتري حلول لمشاكلها." فبدل ما تبيع "كريم بشرة" — بيع "بشرة نضيفة وثقة أكبر".',
+ bizz:'رواد الأعمال الناجحين بيعتبروا التسويق استثمار مش مصروف. Jeff Bezos قال: "أحسن إعلان هو عميل سعيد يحكي لصاحبه." ده معناه إن تجربة العميل هي أهم أداة تسويقية.',
+ related:['Branding','Target Audience','Customer Persona','Funnel','CTA']},
+
+{id:'branding', en:'Branding', ar:'بناء العلامة التجارية', icon:'🏷️', c:'var(--a2)', bg:'rgba(255,107,138,.12)',
+ badge:'هوية', badgeC:'rgba(255,107,138,.15)', badgeBC:'rgba(255,107,138,.35)',
+ short:'الشخصية الكاملة لبزنسك — مش بس اللوجو',
+ def:'البراندينج هو الهوية الكاملة لبزنسك — بتشمل الاسم، اللوجو، الألوان، الخطوط، طريقة الكلام، القيم، والمشاعر اللي بتحسها الناس لما يتعاملوا معاك. البراند القوي بيخلي الناس يتعرفوا عليك من غير ما يشوفوا اسمك.',
+ points:['البراند هو الانطباع اللي يفضل في دماغ العميل بعد ما يتعامل معاك','براند قوي بيسمحلك تبيع بسعر أعلى من المنافس','الثقة هي العملة الحقيقية للبراند'],
+ example:'Coca-Cola و Pepsi نفس المشروب تقريباً — بس Coca-Cola أغلى وأشهر لأن براندها بيتكلم عن "السعادة والذكريات". ده هو قوة البراندينج.',
+ tip:'قبل ما تعمل لوجو أو ألوان، اسأل نفسك: "لو براندي كان شخص — هيكون زي مين؟ بيتكلم إزاي؟ بيلبس إيه؟" الإجابة دي هي أساس البراند.',
+ bizz:'أكبر غلطة يعملها رواد الأعمال الجدد هي إنهم بيبدأوا بالإعلانات قبل ما يبنوا براند واضح. النتيجة: فلوس كتير على إعلانات ومحدش فاكرهم. ابني براند أولاً.',
+ related:['Brand Identity','USP','Target Audience','Content Marketing']},
+
+{id:'brand_identity', en:'Brand Identity', ar:'الهوية البصرية', icon:'🎨', c:'var(--a5)', bg:'rgba(0,212,255,.12)',
+ badge:'تصميم', badgeC:'rgba(0,212,255,.12)', badgeBC:'rgba(0,212,255,.3)',
+ short:'الشكل المرئي للبراند: لوجو، ألوان، خطوط',
+ def:'Brand Identity هي الجانب البصري من البراند — كل ما يُرى: اللوجو، الألوان الرئيسية والثانوية، الخطوط المستخدمة، أسلوب التصوير، تصميمات السوشيال ميديا، والباكدج لو فيه منتجات. هي اللي بتخلي الناس يتعرفوا على براندك في ثانية.',
+ points:['الألوان بتأثر على مشاعر الناس: الأحمر = طاقة وإثارة، الأزرق = ثقة وأمان','التناسق البصري بيزود المصداقية بنسبة كبيرة','الهوية البصرية لازم تتجمع في Brand Book يلتزم بيه كل الفريق'],
+ example:'Starbucks بتعرفها من الأخضر والنجمة حتى من غير ما تقرأ الاسم. Apple بتعرفها من التفاحة البيضاء على خلفية سوداء. ده هو Brand Identity قوي.',
+ tip:'اختار 2-3 ألوان رئيسية بس وإلزم بيهم. استخدم نفس اللوجو ونفس الخطوط على كل المنصات. التناسق أهم من الجمال.',
+ bizz:'Brand Identity قوية بتوفر فلوس كتير على المدى البعيد. لما الناس يعرفوا بزنسك بصرياً — كل إعلان بتعمله بيكون أكثر تأثيراً لأن الثقة موجودة مسبقاً.',
+ related:['Branding','Content Marketing','Social Media']},
+
+{id:'target_audience', en:'Target Audience', ar:'الجمهور المستهدف', icon:'🎯', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'أساسي', badgeC:'rgba(124,111,255,.15)', badgeBC:'rgba(124,111,255,.35)',
+ short:'الناس اللي بتتكلم معاهم تحديداً — مش كل الناس',
+ def:'الجمهور المستهدف هو المجموعة المحددة من الناس اللي منتجك أو خدمتك موجهة ليهم. تحديد الجمهور بدقة هو أهم خطوة في التسويق — لأن كلامك لكل الناس يعني كلامك لحد.',
+ points:['الجمهور بيتحدد بـ: العمر، الجنس، الموقع، الدخل، الاهتمامات، المشاكل','كل ما الجمهور أدق — كل ما الإعلان أرخص وأكثر تأثيراً','ممكن يكون عندك أكتر من جمهور لنفس المنتج (Segments)'],
+ example:'لو بتبيع كورس إنجليزي:\n• الجمهور الأول: موظفين 25-35 سنة عايزين ترقية في الشغل\n• الجمهور الثاني: طلاب جامعة 18-22 سنة عايزين فرص في الخارج\nكل واحد محتاج رسالة مختلفة تماماً.',
+ tip:'اعمل "Customer Persona" — شخصية وهمية تمثل عميلك المثالي بالتفاصيل: اسمه، عمره، شغله، أحلامه، مشاكله، المنصات اللي بيستخدمها.',
+ bizz:'أكبر غلطة في بدايات البزنس إن صاحبه بيقول "منتجي لكل الناس". النتيجة إن مفيش حد يشتري. حدد جمهورك بدقة زي سنانة الإبرة — مش زي شبكة الصيد.',
+ related:['Customer Persona','Market Research','Segmentation','Persona']},
+
+{id:'customer_persona', en:'Customer Persona', ar:'شخصية العميل المثالي', icon:'👤', c:'var(--a4)', bg:'rgba(255,181,71,.12)',
+ badge:'تحليل', badgeC:'rgba(255,181,71,.12)', badgeBC:'rgba(255,181,71,.3)',
+ short:'صورة تفصيلية لعميلك المثالي بالأسم والتفاصيل',
+ def:'Customer Persona هي شخصية وهمية بتمثل نموذج العميل المثالي لبزنسك. بتشمل تفاصيل كاملة: الاسم، العمر، المهنة، الدخل، الاهتمامات، المشاكل، الأهداف، المنصات المفضلة، وأسلوب الحياة.',
+ points:['الـ Persona بتساعدك تكتب إعلانات تتكلم "بالضبط" للعميل','بزنس واحد ممكن يكون عنده 2-4 Personas مختلفة','كل ما الـ Persona أدق كل ما الحملة أرخص'],
+ example:'مثال على Persona:\n📝 الاسم: أحمد، 28 سنة\n💼 موظف في شركة، راتب 8000 جنيه\n😤 مشكلته: محتاج يتكلم إنجليزي عشان يترقى\n📱 بيستخدم: LinkedIn ويوتيوب كتير\n⏰ وقت فراغه: الليل بعد الشغل\n→ إعلانك ليه لازم يكون عن "الترقية والزيادة" مش عن "تعلم الإنجليزي"',
+ tip:'اسأل عملاءك الحاليين 5 أسئلة بسيطة: (1) ليه اخترتنا؟ (2) إيه كان مشكلتك قبلنا؟ (3) فين اتعرفت علينا؟ (4) إيه كان في دماغك قبل ما تشتري؟ (5) إيه اللي عجبك أكتر؟',
+ bizz:'الشركات الكبيرة زي Apple و Nike بتصرف ملايين على تحليل الـ Personas. أنت ممكن تعملها مجاناً بالحوار المباشر مع عملاءك.',
+ related:['Target Audience','Market Research','Segmentation']},
+
+{id:'usp', en:'USP', ar:'الميزة التنافسية الفريدة', icon:'⭐', c:'var(--gold)', bg:'rgba(255,193,7,.12)',
+ badge:'تنافسي', badgeC:'rgba(255,193,7,.12)', badgeBC:'rgba(255,193,7,.35)',
+ short:'Unique Selling Proposition — ليه أنا ومش غيري؟',
+ def:'USP هو الإجابة على سؤال: "ليه الجمهور يختارك أنت تحديداً وليس المنافس؟" ده الحاجة الفريدة اللي بتقدمها وما حدش تاني بيقدمها بنفس الطريقة. من غير USP واضح — أنت بتتنافس على السعر بس وده معركة خسارة.',
+ points:['الـ USP مش لازم يكون شيء محدش بيعمله — ممكن تعمل نفس الشيء لكن بشكل أفضل أو لجمهور محدد','أنواع USP: جودة، سعر، سرعة، خدمة، تخصص، ضمان، تجربة','الـ USP لازم يكون واضح في أول 3 ثواني من الإعلان'],
+ example:'Dominos Pizza في السابق: "Fresh, hot pizza in 30 minutes or less, or it\'s free" — ده USP قاتل. مش عن الطعم أو السعر — عن السرعة والضمان.',
+ tip:'اسأل نفسك: "لو اتكلمت مع عميل محتمل لمدة 10 ثواني — إيه أول حاجة هقولهاله عن بزنسي؟" الإجابة دي هي الـ USP.',
+ bizz:'USP مش ثابت للأبد. Apple كان USP في الأول "سهولة الاستخدام" — دلوقتي هو "النظام البيئي المتكامل والستايل". المهم تعرف USP كل فترة.',
+ related:['Branding','Competitive Analysis','Offer','Value Proposition']},
+
+{id:'market_research', en:'Market Research', ar:'أبحاث السوق', icon:'🔬', c:'var(--a3)', bg:'rgba(0,229,160,.12)',
+ badge:'تحليل', badgeC:'rgba(0,229,160,.1)', badgeBC:'rgba(0,229,160,.3)',
+ short:'فهم السوق والجمهور قبل ما تصرف قرش واحد',
+ def:'Market Research هو عملية جمع وتحليل معلومات عن السوق: الجمهور، المنافسين، الأسعار، الفرص، التحديات، والاتجاهات. هو اللي بيقلل احتمالية الفشل بشكل كبير.',
+ points:['أنواعه: Primary (بتجمعه أنت) و Secondary (موجود مسبقاً)','أدوات مجانية: Google Trends، Facebook Audience Insights، تحليل صفحات المنافسين','ابدأ بـ 10 مقابلات مع عملاء محتملين قبل ما تطلق أي منتج'],
+ example:'قبل ما تفتح محل ملابس — ادخل على صفحات المنافسين على فيسبوك وشوف: أي منشورات اتعلق عليها ناس أكتر؟ الناس بتشكي من إيه؟ الأسعار بتبدأ من إيه؟ ده Market Research عملي.',
+ tip:'أفضل Research هو كلام مباشر مع 10-20 عميل محتمل. اسألهم عن مشاكلهم — مش عن منتجك. الناس بتحكيلك الحقيقة لما بتسألهم عن نفسهم.',
+ bizz:'70% من بزنسات السنة الأولى بتفشل لأنها ما عملتش Research كفاية. مش لأن المنتج وحش — لأن السوق ما كانش محتاجه أو الجمهور مش اللي افتكروه.',
+ related:['Competitor Analysis','Target Audience','Customer Persona']},
+
+{id:'competitor_analysis', en:'Competitor Analysis', ar:'تحليل المنافسين', icon:'🔍', c:'var(--a2)', bg:'rgba(255,107,138,.12)',
+ badge:'استراتيجي', badgeC:'rgba(255,107,138,.12)', badgeBC:'rgba(255,107,138,.3)',
+ short:'افهم منافسيك عشان تتجاوزهم',
+ def:'Competitor Analysis هو دراسة منظمة للمنافسين — إيه بيعملوه وإيه مش بيعملوه، نقاط قوتهم وضعفهم، أسعارهم، طريقة تواصلهم مع الجمهور، والفراغات في السوق اللي تقدر تملاها.',
+ points:['حلل: المنتج، السعر، الجودة، الخدمة، التسويق، الجمهور','المنافسين المباشرين (نفس المنتج) والغير مباشرين (بيحلوا نفس المشكلة)','ابحث عن نقاط الضعف عند المنافسين — ده فرصتك'],
+ example:'لو بتعمل تطبيق توصيل أكل — حلل Uber Eats:\n✓ قوي في: التوصيل السريع والتنوع\n✗ ضعيف في: السعر العالي وخدمة العملاء\n→ فرصتك: سعر أقل + خدمة عملاء أحسن في نطاق جغرافي محدد',
+ tip:'اشترك في قوائم إيميل المنافسين. تابع إعلاناتهم. اقرأ مراجعات عملاءهم على Google Maps. ده معلومات ذهب.',
+ bizz:'Sun Tzu في كتاب فن الحرب قال: "لو عرفت عدوك وعرفت نفسك — مش هتخسر." نفس الكلام ينطبق على البزنس.',
+ related:['Market Research','USP','Positioning','SWOT']},
+
+{id:'customer_journey', en:'Customer Journey', ar:'رحلة العميل', icon:'🗺️', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'تجربة', badgeC:'rgba(124,111,255,.12)', badgeBC:'rgba(124,111,255,.3)',
+ short:'كل خطوة من أول ما يعرفك لحد ما يبقى سفير لك',
+ def:'Customer Journey هي الخريطة الكاملة لكل نقطة تواصل بين العميل وبزنسك — من أول ما يسمع عنك لحد ما يشتري ويبقى زبون متكرر ويوصي بيك لغيره. فهمها بيساعدك تحسن كل خطوة وتقلل الاحتكاك.',
+ points:['كل مرحلة في الرحلة محتاجة رسالة ومحتوى مختلف','Touchpoints: إعلان → موقع → واتساب → تجربة المنتج → خدمة ما بعد البيع','Touchpoint ضعيف واحد ممكن يخلي العميل يمشي'],
+ example:'رحلة عميل كورس تعليمي:\n1. شاف Reel على تيك توك ← Awareness\n2. دخل الصفحة وبدأ يتابع ← Interest\n3. شاف تيستيمونيالز وأسعار ← Desire\n4. كتب في الكومنتس "أنا مهتم" ← Lead\n5. اشترى ← Conversion\n6. شارك تجربته ← Loyalty',
+ tip:'ارسم الـ Journey على ورقة. اكتب كل خطوة بيعملها العميل. عند كل خطوة اسأل: "إيه اللي ممكن يوقفه هنا؟" الإجابة دي هي التحسينات اللي لازم تعملها.',
+ bizz:'الشركات اللي بتحسن Customer Journey بتشوف زيادة في المبيعات من غير زيادة في الإعلانات — لأن نفس الناس بقوا بيشتروا أكثر وبيجيبوا ناس تانية.',
+ related:['Funnel','Touchpoint','Retention','CX']},
+
+{id:'cta', en:'CTA — Call To Action', ar:'نداء للإجراء', icon:'👆', c:'var(--a2)', bg:'rgba(255,107,138,.12)',
+ badge:'تحويل', badgeC:'rgba(255,107,138,.12)', badgeBC:'rgba(255,107,138,.3)',
+ short:'الزر أو الجملة اللي بتحرك العميل خطوة',
+ def:'CTA هو العنصر اللي بيطلب من العميل يعمل خطوة محددة: "اشتري الآن"، "سجل مجاناً"، "تواصل معنا"، "احجز مكانك". من غير CTA واضح — الناس بتشوف إعلانك وتعدي.',
+ points:['الـ CTA لازم يكون: واضح، محدد، مثير للإلحاح','وضعه في أول الإعلان وآخره','جرب CTAs مختلفة وشوف أيهم أكثر تحويلاً'],
+ example:'بدل "تواصل معنا" (ضعيف) → "احجز مكانك الآن — الأماكن محدودة" (قوي)\nبدل "اعرف أكتر" (ضعيف) → "احصل على نموذجك المجاني في 24 ساعة" (قوي)',
+ tip:'أقوى CTA بيجمع: فعل (verb) + فائدة + إلحاح. "سجل الآن واحصل على 30 يوم مجاني" > "سجل".',
+ bizz:'CTAs قوية بتزود الـ Conversion Rate بنسبة 80% أحياناً. ده أسهل وأرخص تحسين تعمله من غير ما تصرف فلوس إضافية على إعلانات.',
+ related:['Conversion','Landing Page','Copywriting','Offer']},
+
+{id:'offer', en:'Offer', ar:'العرض التسويقي', icon:'🎁', c:'var(--gold)', bg:'rgba(255,193,7,.12)',
+ badge:'مبيعات', badgeC:'rgba(255,193,7,.12)', badgeBC:'rgba(255,193,7,.35)',
+ short:'القيمة اللي بتقدمها والسبب اللي بيخلي الناس تشتري دلوقتي',
+ def:'الـ Offer مش بس المنتج — هو المنتج + السعر + الضمان + الإضافات + الإلحاح. Offer قوي بيجعل الناس تحس إنهم غلط لو ما اشتروش. هو اللي بيحول Awareness لـ Conversion.',
+ points:['مكونات Offer قوي: الضمان، الحصرية، الـ Bonus، الإلحاح','الـ Irresistible Offer بيخلي رفض الشراء أصعب من قبوله','الـ Offer أهم من الإعلان نفسه'],
+ example:'"كورس ريادة الأعمال بـ 500 جنيه" — عرض عادي\n\n"كورس ريادة الأعمال + كتاب إلكتروني + مجموعة واتساب مدى الحياة + جلسة 1-on-1 + ضمان استرداد 30 يوم — كل ده بـ 500 جنيه (السعر بيرتفع الجمعة)" — ده Irresistible Offer.',
+ tip:'الـ Offer الناجح بيجاوب على سؤال العميل: "ماذا سأكسب إذا اشتريت دلوقتي وماذا سأخسر إذا لم أشتر؟"',
+ bizz:'Alex Hormozi — صاحب كتاب $100M Offers — قال إن "عندما يرفض عميل عرضك، ليس لأن المنتج غير جيد، بل لأن العرض ضعيف." الـ Offer هو كل شيء.',
+ related:['USP','CTA','Conversion','Sales']},
+
+{id:'roi', en:'ROI', ar:'العائد على الاستثمار', icon:'💹', c:'var(--a3)', bg:'rgba(0,229,160,.12)',
+ badge:'مالي', badgeC:'rgba(0,229,160,.1)', badgeBC:'rgba(0,229,160,.3)',
+ short:'Return On Investment — هل الاستثمار ده كان يستاهل؟',
+ def:'ROI هو مقياس بيحسب العائد المالي مقارنة بالاستثمار. بيجاوبك على سؤال: "لكل جنيه صرفته — رجع قد إيه؟"',
+ points:['ROI إيجابي يعني الاستثمار ناجح','ROI بيتحسب على مستوى الحملة الكاملة مش بس الإعلانات','فيه فرق بين ROI المالي وROI غير المباشر (Awareness, Brand)'],
+ example:'صرفت 10,000 جنيه على تطوير منتج + تسويق. جبت مبيعات 25,000 جنيه. الربح = 15,000. ROI = (15,000 / 10,000) × 100 = 150%',
+ formula:'ROI = (صافي الربح ÷ التكلفة) × 100',
+ tip:'ROI 100% يعني ضاعف استثمارك. ROI سالب يعني خسرت. لكن انتبه: مش كل استثمار تسويقي نتيجته فورية — بناء البراند ROI بياخد وقت.',
+ bizz:'WarrenBuffett قال: "السعر هو ما تدفعه، والقيمة هي ما تحصل عليه." في التسويق ROI هو الطريقة الوحيدة لتعرف إذا كانت القيمة أكبر من السعر.',
+ related:['ROAS','CPA','Budget','Analytics']},
+
+{id:'kpi_basic', en:'KPI', ar:'مؤشرات الأداء الرئيسية', icon:'📊', c:'var(--a5)', bg:'rgba(0,212,255,.12)',
+ badge:'قياس', badgeC:'rgba(0,212,255,.12)', badgeBC:'rgba(0,212,255,.3)',
+ short:'الأرقام اللي بتقيس بيها نجاح أهدافك',
+ def:'KPI (Key Performance Indicator) هو رقم محدد بتقيس بيه الأداء مقارنة بهدف معين. بدون KPIs — بتشتغل بالخمينة. بيها بتعرف فين ناجح وفين محتاج تحسين.',
+ points:['الـ KPI الجيد: محدد، قابل للقياس، واقعي، له وقت','أنواع KPIs: مالية، تسويقية، خدمة العملاء، عملياتية','راجع KPIs أسبوعياً على الأقل'],
+ example:'هدفك: تزود المبيعات بنسبة 20% في 3 شهور\nKPIs المتعلقة:\n• عدد Leads الجديدة في الأسبوع\n• Conversion Rate من Lead لعميل\n• متوسط قيمة الطلب\n• ROAS للحملات',
+ tip:'القاعدة: ما لا يُقاس لا يُحسَّن. اختار 3-5 KPIs بس وركز عليهم. الـ KPIs الكتير بيشتت.',
+ bizz:'Peter Drucker قال: "إذا لا تستطيع قياسه — لا تستطيع تحسينه." رواد الأعمال الناجحين دايماً عندهم Dashboard يشوفوا فيه أرقامهم يومياً.',
+ related:['Analytics','ROI','ROAS','Metrics']},
+
+{id:'retention', en:'Retention', ar:'الاحتفاظ بالعملاء', icon:'🔄', c:'var(--a3)', bg:'rgba(0,229,160,.12)',
+ badge:'نمو', badgeC:'rgba(0,229,160,.1)', badgeBC:'rgba(0,229,160,.3)',
+ short:'إبقاء العميل يشتري تاني وتاني',
+ def:'Retention هو القدرة على إبقاء العملاء الحاليين يشتروا مرة تانية بدلاً من دايماً تدور على عملاء جدد. هو من أهم مقاييس صحة البزنس.',
+ points:['جلب عميل جديد بيكلف 5-7 مرات أغلى من الاحتفاظ بعميل قديم','زيادة الـ Retention بنسبة 5% بتزود الأرباح 25-95%','أدوات الـ Retention: إيميل، برامج ولاء، خدمة عملاء ممتازة'],
+ example:'Amazon Prime هو أداة Retention عبقرية — عشان الناس دفعت اشتراك سنوي، بيشتروا من Amazon أكتر عشان يستفادوا من الاشتراك.',
+ tip:'أهم سؤال بعد الشراء: "كيف حال تجربتك؟" الاهتمام ده بيعمل ولاء أكتر من أي خصم.',
+ bizz:'الـ Retention هو الفرق بين بزنس بيكبر وبزنس بيجري في مكانه. لو كل شهر بتجيب 100 عميل وبتخسر 90 — أنت مش بتنمو.',
+ related:['Customer Loyalty','LTV','Churn Rate','NPS']},
+],
+
+digital:[
+{id:'seo', en:'SEO', ar:'تحسين محركات البحث', icon:'🔎', c:'var(--a3)', bg:'rgba(0,229,160,.12)',
+ badge:'مجاني', badgeC:'rgba(0,229,160,.1)', badgeBC:'rgba(0,229,160,.3)',
+ short:'خلي موقعك يظهر في أوائل نتائج جوجل بدون دفع',
+ def:'SEO (Search Engine Optimization) هو تحسين موقعك لجوجل عشان يظهر في الصفحة الأولى لما الناس يبحثوا عن كلمات مفتاحية معينة. النتيجة: زيارات مجانية ومستمرة.',
+ points:['On-Page SEO: تحسين المحتوى والكلمات المفتاحية','Off-Page SEO: روابط من مواقع تانية (Backlinks)','Technical SEO: سرعة الموقع، الموبايل، الـ Structure'],
+ example:'لو عندك مطعم في القاهرة وحد بيسرش "أحسن مطعم برجر في مصر الجديدة" — لو موقعك مُحسَّن هيظهر قبل المنافسين وهتاخد الطلبات بدون تدفع إعلانات.',
+ tip:'ابدأ بـ Google My Business — ده أسرع SEO لأي بزنس محلي. بعدين ركز على المحتوى القيم اللي بيجاوب أسئلة جمهورك.',
+ bizz:'SEO استثمار طويل المدى — بياخد 3-6 شهور لكنه بيكسب. بزنس عنده SEO قوي زيه زي عنده موظف تسويق بيشتغل 24 ساعة مجاناً.',
+ related:['SEM','Content Marketing','Keywords','Backlinks']},
+
+{id:'sem', en:'SEM', ar:'التسويق في محركات البحث', icon:'🌐', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'مدفوع+مجاني', badgeC:'rgba(124,111,255,.12)', badgeBC:'rgba(124,111,255,.3)',
+ short:'الظهور في البحث — مدفوع (Google Ads) ومجاني (SEO)',
+ def:'SEM (Search Engine Marketing) هو المصطلح الأشمل اللي بيضم SEO (المجاني) وPPC (المدفوع). الهدف: ظهور موقعك في نتائج البحث سواء عن طريق التحسين أو الدفع.',
+ points:['Google Ads = إعلانات بتظهر في أعلى وأسفل صفحة البحث','SEO = نتائج طبيعية مجانية','الأفضل: الاتنين مع بعض'],
+ example:'لو بتبيع "كورسات برمجة" على جوجل:\n• Google Ads: بتظهر فوراً لكل من بيسرش "تعلم برمجة" لكن بتدفع\n• SEO: ظهورك مجاني لكن بياخد وقت للبناء',
+ tip:'استخدم Google Ads للكلمات ذات النية الشرائية العالية زي "اشتري" أو "بكم". استخدم SEO للكلمات المعلوماتية زي "كيف تتعلم".',
+ bizz:'SEM يكمل بعضه: Google Ads تجيبلك عملاء فوراً وSEO يبني أصل طويل المدى.',
+ related:['SEO','PPC','Google Ads','Keywords']},
+
+{id:'ppc', en:'PPC', ar:'الدفع مقابل النقرة', icon:'💰', c:'var(--a4)', bg:'rgba(255,181,71,.12)',
+ badge:'مدفوع', badgeC:'rgba(255,181,71,.12)', badgeBC:'rgba(255,181,71,.3)',
+ short:'Pay Per Click — بتدفع بس لما حد يضغط',
+ def:'PPC هو نموذج إعلاني بتدفع فيه فقط عندما يضغط حد على إعلانك — مش عندما يشوفه. ده بيخليه أكثر كفاءة من الإعلانات التقليدية.',
+ points:['أشهر منصاته: Google Ads','مناسب جداً للمنتجات اللي الناس بتدور عليها','المزايدة على الكلمات المفتاحية بتحدد ترتيب ظهورك'],
+ example:'إعلانك ظهر لـ 10,000 شخص. ضغط عليه 200 شخص. بتدفع على 200 بس مش 10,000. لو CPC كان 5 جنيه = صرفت 1000 جنيه على 200 زيارة.',
+ formula:'PPC Cost = CPC × Number of Clicks',
+ tip:'مش كل نقرة بتساوي نفس القيمة. النقرة من حد بيبحث "شراء موبايل iPhone 15" أقوى بكتير من حد بيبحث "مواصفات iPhone 15".',
+ bizz:'PPC بيسمحلك تتحكم في الميزانية بالكامل — تقدر تبدأ بـ 50 جنيه في اليوم وتزود تدريجياً مع الربح.',
+ related:['CPC','Google Ads','Bid Strategy','Keywords']},
+
+{id:'cpc', en:'CPC', ar:'تكلفة النقرة', icon:'🖱️', c:'var(--a2)', bg:'rgba(255,107,138,.12)',
+ badge:'مقياس', badgeC:'rgba(255,107,138,.12)', badgeBC:'rgba(255,107,138,.3)',
+ short:'Cost Per Click — قد إيه بيكلفك كل ضغطة',
+ def:'CPC هو متوسط تكلفة كل نقرة على إعلانك. بيتحدد بناءً على المزايدة، جودة الإعلان، والمنافسة على الكلمة المفتاحية أو الجمهور.',
+ points:['CPC أقل مع Quality Score أعلى على Google Ads','CPC بيتأثر بالمنافسة — كل ما الكلمة المفتاحية أشهر كل ما CPC أعلى','CPC عالي مش دايماً وحش لو الـ Conversion Rate عالي'],
+ example:'بتصرف 500 جنيه على إعلان ويضغط عليه 100 شخص. CPC = 500/100 = 5 جنيه للنقرة.',
+ formula:'CPC = Total Spend ÷ Total Clicks',
+ tip:'مش هدفك دايماً أقل CPC. هدفك أحسن CPA. ممكن تدفع 10 جنيه للنقرة لكن لو 1 من كل 5 ضاغطين بيشتري — ده أحسن من 2 جنيه للنقرة و 1 من كل 50 بيشتري.',
+ bizz:'الـ Quality Score على Google هو مقياس من 1-10 بيحدد CPC. إعلان جيد + Landing Page قوية = Quality Score عالي = CPC أقل.',
+ related:['PPC','CTR','Conversion Rate','Quality Score']},
+
+{id:'cpm', en:'CPM', ar:'تكلفة الألف ظهور', icon:'👁️', c:'var(--a5)', bg:'rgba(0,212,255,.12)',
+ badge:'وعي', badgeC:'rgba(0,212,255,.12)', badgeBC:'rgba(0,212,255,.3)',
+ short:'Cost Per Mille — تكلفة وصولك لـ 1000 شخص',
+ def:'CPM هو تكلفة ظهور إعلانك لـ 1000 شخص. "Mille" معناها 1000 باللاتيني. بيستخدم لحملات الوعي (Awareness) اللي هدفها الانتشار وليس التحويل المباشر.',
+ points:['CPM منخفض يعني بتوصل لناس أكتر بنفس الميزانية','CPM متأثر بجودة الجمهور وصعوبة استهدافه','مناسب لمرحلة الـ Top of Funnel'],
+ example:'إعلانك حصل على 100,000 ظهور وصرفت 500 جنيه. CPM = (500 / 100,000) × 1000 = 5 جنيه لكل ألف ظهور.',
+ formula:'CPM = (Total Spend ÷ Total Impressions) × 1,000',
+ tip:'CPM مناسب لما هدفك بناء الـ Brand Awareness. لو هدفك مبيعات — ركز على CPA وROAS.',
+ bizz:'التلفزيون والراديو بيشتغلوا بنموذج CPM. الإعلانات الرقمية الذكاء فيها إنك تعرف CPM بالضبط وتقارنه بالنتائج.',
+ related:['Impressions','Reach','CTR','Awareness']},
+
+{id:'ctr', en:'CTR', ar:'معدل النقر', icon:'📈', c:'var(--a3)', bg:'rgba(0,229,160,.12)',
+ badge:'أداء', badgeC:'rgba(0,229,160,.1)', badgeBC:'rgba(0,229,160,.3)',
+ short:'Click Through Rate — نسبة من شاف ومن ضغط',
+ def:'CTR هو النسبة المئوية للناس اللي ضغطوا على إعلانك من إجمالي اللي شافوه. بيقيسك مدى جاذبية الإعلان.',
+ points:['CTR عالي يعني الإعلان جذاب وملائم للجمهور','متوسط CTR على Facebook Ads: 0.5-1.5%','على Google Ads: أعلى لأن الناس بتبحث عن حاجة محددة'],
+ example:'إعلانك ظهر لـ 10,000 شخص وضغط عليه 100 شخص. CTR = (100/10,000) × 100 = 1%',
+ formula:'CTR = (Clicks ÷ Impressions) × 100',
+ tip:'لزيادة CTR: سؤال في الهيدلاين، رقم محدد ("زود دخلك 40%")، صورة مختلفة عن المنافسين، أو عرض مثير للفضول.',
+ bizz:'CTR منخفض يعني إما الجمهور غلط أو الـ Creative ضعيف. دايماً اعرف "ليه" مش بس "قد إيه".',
+ related:['CPC','Ad Creative','Quality Score','Ad Copy']},
+
+{id:'landing_page', en:'Landing Page', ar:'صفحة الهبوط', icon:'🛬', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'تحويل', badgeC:'rgba(124,111,255,.12)', badgeBC:'rgba(124,111,255,.3)',
+ short:'الصفحة المحددة اللي بتوجه الزائر إليها بعد الإعلان',
+ def:'Landing Page هي صفحة ويب مصممة لهدف واحد فقط: تحويل الزائر القادم من الإعلان لعميل. مختلفة عن الصفحة الرئيسية للموقع لأنها خالية من الـ Distractions.',
+ points:['Landing Page جيدة: هيدلاين قوي، USP واضح، تيستيمونيالز، CTA واضح','بدون Distraction: مش فيها منيو أو روابط تانية','A/B Test صفحات مختلفة وشوف أيهم أحسن'],
+ example:'إعلان Google Ads لـ "كورس Excel" → Landing Page فيها:\n✓ هيدلاين: "اتعلم Excel في 7 أيام وترقيلك في شغلك"\n✓ فيديو قصير بيشرح الكورس\n✓ تيستيمونيالز من متخرجين\n✓ زر: "سجل الآن — الأماكن محدودة"',
+ tip:'قاعدة اللحظة الواحدة: الزائر لازم يفهم في 5 ثواني: (1) إيه ده؟ (2) ليه يهمني؟ (3) إيه اللي هعمله دلوقتي؟',
+ bizz:'تحسين Landing Page بتكلف أقل بكتير من زيادة ميزانية الإعلانات. لو Landing Page مش شغالة كويس — إعلانات أكتر = خسارة أكتر.',
+ related:['Conversion Rate','CTA','A/B Testing','Sales Funnel']},
+
+{id:'bounce_rate', en:'Bounce Rate', ar:'معدل الارتداد', icon:'↩️', c:'var(--a2)', bg:'rgba(255,107,138,.12)',
+ badge:'تحليل', badgeC:'rgba(255,107,138,.12)', badgeBC:'rgba(255,107,138,.3)',
+ short:'نسبة الناس اللي دخلوا موقعك وخرجوا فوراً',
+ def:'Bounce Rate هو نسبة الزوار اللي دخلوا صفحة في موقعك وخرجوا بدون ما يعملوا أي تفاعل أو ينتقلوا لصفحة تانية. Bounce Rate عالي ممكن يكون علامة مشكلة.',
+ points:['Bounce Rate عادي: 40-70% حسب نوع الموقع','Blog: Bounce Rate عالي مقبول (قرأ ومشي)','Landing Page: المفروض يكون منخفض (أقل من 60%)'],
+ example:'100 شخص دخلوا موقعك. 65 خرجوا بعد الصفحة الأولى بدون أي تفاعل. Bounce Rate = 65%.',
+ formula:'Bounce Rate = (One-Page Visits ÷ Total Visits) × 100',
+ tip:'أسباب Bounce Rate العالي: موقع بطيء (+3 ثواني = 40% أكثر Bounce)، المحتوى مش ملائم للإعلان، تصميم غير جذاب، مش متوافق مع الموبايل.',
+ bizz:'Google بيحسب Bounce Rate في ترتيب المواقع. موقع الـ Bounce Rate عالي بيتأثر سلباً في SEO.',
+ related:['Landing Page','Session Duration','UX','Traffic']},
+
+{id:'email_mkt', en:'Email Marketing', ar:'التسويق بالإيميل', icon:'📧', c:'var(--a5)', bg:'rgba(0,212,255,.12)',
+ badge:'فعال', badgeC:'rgba(0,212,255,.12)', badgeBC:'rgba(0,212,255,.3)',
+ short:'قناة تواصل مباشرة مع عملاءك برخص التراب',
+ def:'Email Marketing هو استخدام البريد الإلكتروني للتواصل مع جمهورك — لبناء العلاقة، نشر المحتوى، إرسال العروض، أو إعادة تنشيط عملاء غير نشطين.',
+ points:['ROI إيميل ماركتينج: 42 دولار مقابل كل 1 دولار تصرفه','قائمة الإيميل "ملكك" — مش متأثر بخوارزميات السوشيال ميديا','Segmentation الإيميلات = رسائل مخصصة = نتائج أحسن'],
+ example:'بزنس عنده قائمة 5,000 إيميل:\n• يبعت نشرة أسبوعية ← يبني علاقة\n• يبعت عرض خاص للمشتركين ← مبيعات\n• يبعت تذكير لعميل ما اشتراش ← Abandoned Cart\nالنتيجة: مبيعات مستمرة بتكلفة شبه صفر.',
+ tip:'أقوى هيدلاين إيميل هو اللي يثير الفضول أو يحل مشكلة مباشرة. "كيف زودت مبيعاتي 300% في شهر" أحسن من "نشرتنا الشهرية".',
+ bizz:'قائمة الإيميل هي من أقيم أصول البزنس. الصفحات على السوشيال ممكن تتحذف أو الخوارزمية تغير — الإيميل List بيضل معاك.',
+ related:['Automation','Segmentation','Open Rate','Newsletter']},
+
+{id:'content_mkt', en:'Content Marketing', ar:'التسويق بالمحتوى', icon:'📝', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'بناء', badgeC:'rgba(124,111,255,.12)', badgeBC:'rgba(124,111,255,.3)',
+ short:'بناء الثقة والجمهور بمحتوى قيم مجاناً',
+ def:'Content Marketing هو استراتيجية تسويقية قائمة على إنشاء ونشر محتوى قيم ومجاني لجمهورك المستهدف — عشان تجذبهم، تبني معاهم علاقة ثقة، وفي النهاية تحوّلهم لعملاء.',
+ points:['أشكال المحتوى: مقالات، فيديوهات، بودكاست، Infographics، Reels','المحتوى الجيد بيجيب زيارات مجانية ويبني SEO','Content Marketing بياخد وقت لكن ROI طويل المدى ممتاز'],
+ example:'HubSpot نجحوا بـ Content Marketing: بيكتبوا مئات المقالات المجانية عن التسويق. الناس تجي تتعلم، تثق فيهم، وتشتري برنامجهم. ده بيجيبلهم ملايين في مبيعات من محتوى "مجاني".',
+ tip:'قاعدة 80/20: 80% محتوى قيمة مجانية، 20% ترويج مباشر. المحتوى اللي بيبيع دايماً = محتوى بيعلم أو بيسلي أو بيلهم.',
+ bizz:'Content Marketing هو "التسويق اللي مش بيبان تسويق". لما الناس تثق في خبرتك — البيع بيبقى سهل.',
+ related:['SEO','Blog','Video Marketing','Inbound Marketing']},
+
+{id:'retargeting', en:'Retargeting', ar:'إعادة الاستهداف', icon:'🔄', c:'var(--a2)', bg:'rgba(255,107,138,.12)',
+ badge:'أداء', badgeC:'rgba(255,107,138,.12)', badgeBC:'rgba(255,107,138,.3)',
+ short:'إعلانات تلاحق من زار موقعك أو تفاعل معاك',
+ def:'Retargeting هو إعلانات بتستهدف ناس سبق لهم تفاعل مع بزنسك — زاروا موقعك، شوفوا فيديوهاتك، فتحوا إيميلاتك، أو حتى دخلوا موقعك وما اشتروش. ده أقوى وأرخص إعلان موجود.',
+ points:['Retargeting بيحول "الاهتمام" لـ "شراء"','الجمهور هنا عارفك وبيكون أكثر استعداداً للشراء','Facebook Pixel وGoogle Tag هم الأدوات الأساسية'],
+ example:'دخلت موقع حذاء وما اشتريتش. بعد ساعة شوفته على إعلانات فيسبوك. بعدها على انستجرام. وعلى مواقع تانية. ده Retargeting. بيذكرك عشان ترجع تكمل الشراء.',
+ tip:'أقوى Retargeting Ads هي للناس اللي ضافوا المنتج للكارت وما اشتروش. دي فئة ذهبية — هم فعلاً عايزين يشتروا بس محتاجين Nudge.',
+ bizz:'متوسط: 96% من زوار الموقع بيمشوا بدون ما يشتروا. Retargeting هو الطريقة لاستعادة نسبة منهم — ده فلوس موجودة بس محتاج تجيبها.',
+ related:['Pixel','Custom Audience','Warm Audience','Conversion']},
+
+{id:'ab_test', en:'A/B Testing', ar:'اختبار النسختين', icon:'🔬', c:'var(--a3)', bg:'rgba(0,229,160,.12)',
+ badge:'تحسين', badgeC:'rgba(0,229,160,.1)', badgeBC:'rgba(0,229,160,.3)',
+ short:'جرب نسختين وشيل اللي شغال أحسن',
+ def:'A/B Testing هو تجربة نسختين مختلفتين من إعلان أو صفحة أو إيميل — وقياس أيهم بيحقق نتائج أفضل. هو الطريقة العلمية للتحسين المستمر.',
+ points:['غير عنصر واحد بس في كل اختبار','اشتغل على حجم كافي (1000+ ظهور)','اختبر: الهيدلاين، الصورة، الـ CTA، الألوان، السعر'],
+ example:'نسخة A: "احجز مكانك الآن"\nنسخة B: "سجل مجاناً وابدأ اليوم"\nبعد أسبوع: نسخة B حققت CTR أعلى 35%. حولت كل الإعلانات لنسخة B.',
+ tip:'مش كل A/B Test بيديك نتيجة واضحة — ده طبيعي. المهم الثبات والصبر. الشركات الكبيرة زي Google بتعمل آلاف A/B Tests في اليوم.',
+ bizz:'Jeff Bezos قال: "لو بتعمل تجارب كتيرة، هتنجح أكتر. لو بتعمل تجارب قليلة، نجاحك بيتأخر." A/B Testing هو ثقافة التجربة المستمرة.',
+ related:['Conversion Rate','Landing Page','Ad Creative','Analytics']},
+
+{id:'automation', en:'Marketing Automation', ar:'الأتمتة التسويقية', icon:'🤖', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'كفاءة', badgeC:'rgba(124,111,255,.12)', badgeBC:'rgba(124,111,255,.3)',
+ short:'اعمل شغل ساعات في دقايق بأدوات الأتمتة',
+ def:'Marketing Automation هو استخدام برامج لأتمتة المهام التسويقية المتكررة — إرسال إيميلات تلقائية، ردود واتساب، تصنيف Leads، جدولة المنشورات، وتتبع العملاء في الفانل.',
+ points:['أمثلة: إيميل ترحيب تلقائي، تذكير Abandoned Cart، سلسلة إيميلات تعليمية','أدوات شهيرة: Mailchimp، HubSpot، ActiveCampaign، ManyChat','الأتمتة مش بتلغي الإنسانية — بتضاعف وقتك'],
+ example:'لو حد اشترك في قائمتك الإيميل:\n• فوراً: إيميل ترحيب + هدية مجانية\n• اليوم 3: إيميل بمحتوى قيم\n• اليوم 7: عرض خاص للمشتركين الجدد\n• اليوم 14: شهادة عميل + دعوة للشراء\nكل ده بيحصل تلقائياً بدون ما تعمل حاجة.',
+ tip:'ابدأ بسيط: إيميل ترحيب واحد تلقائي. بعدين طور. الأتمتة المعقدة اللي ما بتشتغلش أسوأ من الأتمتة البسيطة الشغالة.',
+ bizz:'الأتمتة هي اللي بتفرق بين بزنس بيبيع وبزنس بيكبر. Passive Income الحقيقي مش بيجي بدون Automation.',
+ related:['Email Marketing','CRM','Lead Nurturing','Funnel']},
+],
+
+mediabuying:[
+{id:'media_buying', en:'Media Buying', ar:'شراء الإعلانات', icon:'🛒', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'أساسي', badgeC:'rgba(124,111,255,.12)', badgeBC:'rgba(124,111,255,.3)',
+ short:'عملية شراء مساحات إعلانية على المنصات لتحقيق أهداف',
+ def:'Media Buying هو تخصص متكامل بيشمل: تحديد الجمهور المستهدف، اختيار المنصة المناسبة، تحديد الميزانية، إنشاء الحملات، الاختبار، التحليل، والتحسين المستمر لتحقيق أعلى عائد.',
+ points:['الميديا باير مش بيعمل التصاميم — بيشغلها ويحسنها','الفرق بين Media Buyer جيد وعادي: القدرة على قراءة الأرقام واتخاذ قرارات سريعة','مهارات أساسية: تحليل البيانات، فهم الجمهور، كتابة Ad Copy'],
+ example:'شركة بتبيع منتج بـ 500 جنيه:\nالميديا باير شغله:\n1. يحدد الجمهور: ستات 25-40 سنة مهتمين بالموضة\n2. يضع الميزانية: 1000 جنيه يومياً\n3. يعمل 3 إعلانات مختلفة ويشوف أيهم أحسن\n4. يضاعف ميزانية الإعلان الناجح\n5. يحلل: ROAS 5x = ناجح، ROAS 2x = محتاج تحسين',
+ tip:'أفضل Skill الميديا باير يكتسبه: قراءة البيانات وفهم "ليه" مش بس "قد إيه".',
+ bizz:'الميديا باير المحترف بيتقاضى من 3,000 لـ 20,000+ دولار شهرياً في الخارج. في مصر الطلب عليه في ازدياد مستمر.',
+ related:['Campaign','Ad Set','ROAS','CPA','Audience Targeting']},
+
+{id:'campaign_term', en:'Campaign', ar:'الحملة الإعلانية', icon:'📢', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'هيكل', badgeC:'rgba(124,111,255,.12)', badgeBC:'rgba(124,111,255,.3)',
+ short:'أعلى مستوى في هيكل الإعلانات — بتحدد الهدف',
+ def:'Campaign هي المستوى الأول والأعلى في هيكل الإعلانات. في Meta Ads مثلاً: Campaign → Ad Set → Ad. في مستوى الـ Campaign بتحدد الهدف الرئيسي للحملة.',
+ points:['أهداف الـ Campaign: Awareness / Traffic / Engagement / Leads / Sales / Messages','كل هدف بيحسّن الخوارزمية للوصول لناس أكثر احتمالاً يحققوا الهدف ده','ممكن تكون عندك حملات متعددة لأهداف مختلفة في نفس الوقت'],
+ example:'بزنس كورسات تعليمية عنده:\n• Campaign 1: Sales (للناس الجاهزة للشراء)\n• Campaign 2: Leads (لجمع بيانات مهتمين)\n• Campaign 3: Retargeting (لمن زار الموقع ولم يشتر)\nكل Campaign بتشغل Ad Sets وAds مختلفة.',
+ tip:'ابدأ دايماً بتعريف الهدف بوضوح قبل ما تعمل أي Campaign. هدف غامض = ميزانية ضايعة.',
+ bizz:'الـ Campaign Budget Optimization (CBO) بيسمح لـ Facebook يوزع الميزانية تلقائياً على الـ Ad Sets الأفضل أداءً.',
+ related:['Ad Set','Ad','Objective','Budget']},
+
+{id:'adset_term', en:'Ad Set', ar:'المجموعة الإعلانية', icon:'📦', c:'var(--a2)', bg:'rgba(255,107,138,.12)',
+ badge:'هيكل', badgeC:'rgba(255,107,138,.12)', badgeBC:'rgba(255,107,138,.3)',
+ short:'المستوى الثاني — بتحدد فيه الجمهور والميزانية',
+ def:'Ad Set هو المستوى الثاني في هيكل الإعلانات. فيه بتحدد: الجمهور (من هم؟)، الميزانية (كم؟)، الجدول الزمني (متى؟)، ومكان الظهور (أين؟). داخل الـ Ad Set فيه إعلان واحد أو أكثر.',
+ points:['ممكن تكون عندك Ad Sets متعددة داخل Campaign واحدة لاختبار جماهير مختلفة','Ad Set Level = مكان التحكم في الاستهداف','Budget ممكن يكون على Campaign Level أو Ad Set Level'],
+ example:'Campaign: بيع كورس برمجة\n• Ad Set 1: طلاب جامعة 18-24 سنة\n• Ad Set 2: موظفين 25-35 سنة عايزين يغيروا مجالهم\n• Ad Set 3: Lookalike Audience من المشتركين الحاليين\nكل Ad Set بيشوفلك أيهم أرخص في الـ CPA.',
+ tip:'قاعدة: Ad Set واحد = جمهور واحد. لو حطيت جماهير متعددة في Ad Set واحد — مش هتعرف أيهم شغال.',
+ bizz:'الاختبار على مستوى الـ Ad Set (جماهير مختلفة) هو من أقوى استراتيجيات تحسين الأداء.',
+ related:['Campaign','Ad','Audience','Budget','Placement']},
+
+{id:'ad_term', en:'Ad', ar:'الإعلان', icon:'🖼️', c:'var(--a3)', bg:'rgba(0,229,160,.12)',
+ badge:'هيكل', badgeC:'rgba(0,229,160,.1)', badgeBC:'rgba(0,229,160,.3)',
+ short:'المستوى الثالث — الإعلان نفسه اللي بيشوفه الجمهور',
+ def:'Ad هو المستوى الثالث في هيكل الإعلانات — هو الإعلان الفعلي اللي بيشوفه الجمهور. بيشمل: الصورة أو الفيديو (Creative)، النص (Copy)، العنوان (Headline)، زر الـ CTA، والـ Destination URL.',
+ points:['داخل Ad Set واحد ممكن تعمل 3-5 Ads مختلفة لاختبار Creatives','الـ Ad الفائز هو الـ Winning Ad اللي هتضاعف ميزانيته','أنواع الـ Ad: Image، Video، Carousel، Collection، Story'],
+ example:'3 Ads في نفس Ad Set:\n• Ad A: فيديو 30 ثانية بيشرح المنتج\n• Ad B: صورة مع نص قوي وعرض خاص\n• Ad C: Carousel بيعرض 5 مميزات\nبعد 3 أيام: Ad A أفضل CTR وCPA → حولت الميزانية كلها له.',
+ tip:'أقوى 3 عناصر في أي Ad: (1) الـ Hook في أول 3 ثواني، (2) الـ Offer الواضح، (3) الـ CTA المحدد.',
+ bizz:'الـ Creative هو أهم عامل في نجاح الإعلان — يؤثر بنسبة 70-80% في النتائج. استثمر في تصاميم وفيديوهات عالية الجودة.',
+ related:['Ad Creative','Ad Copy','Creative Testing','CTR']},
+
+{id:'roas', en:'ROAS', ar:'العائد من الإعلانات', icon:'💹', c:'var(--a3)', bg:'rgba(0,229,160,.12)',
+ badge:'مالي', badgeC:'rgba(0,229,160,.1)', badgeBC:'rgba(0,229,160,.3)',
+ short:'Return On Ad Spend — المقياس الأهم للميديا باير',
+ def:'ROAS هو مقياس الإيراد الناتج مقابل كل جنيه تصرفه على الإعلانات. هو المقياس الأساسي لأي ميديا باير محترف.',
+ points:['ROAS 1x = راجعت تكلفة إعلانك بس (Break Even)','ROAS 3-4x = جيد للمنتجات ذات هامش ربح متوسط','ROAS 8x+ = ممتاز — وقت الـ Scaling'],
+ example:'صرفت 5,000 جنيه على إعلانات. المبيعات اللي جت من الإعلانات = 25,000 جنيه. ROAS = 25,000 / 5,000 = 5x يعني لكل جنيه صرفته رجع 5 جنيه.',
+ formula:'ROAS = Revenue ÷ Ad Spend',
+ tip:'ROAS يختلف حسب هامش الربح. منتج بهامش 20% محتاج ROAS 5x على الأقل عشان يكون مربح. منتج بهامش 70% يكفيه ROAS 2x. احسب Break-Even ROAS بدري.',
+ bizz:'الميديا باير المحترف بيحدد Target ROAS مسبقاً بناءً على هامش الربح. من غير ده بيشتغل عمياني.',
+ related:['CPA','ROI','Scaling','Budget','Conversion']},
+
+{id:'cpa_media', en:'CPA', ar:'تكلفة الاكتساب', icon:'🧮', c:'var(--a5)', bg:'rgba(0,212,255,.12)',
+ badge:'مقياس', badgeC:'rgba(0,212,255,.12)', badgeBC:'rgba(0,212,255,.3)',
+ short:'Cost Per Acquisition — قد إيه بيكلفك العميل الواحد',
+ def:'CPA هو متوسط التكلفة للحصول على عميل جديد (يشتري أو يعمل الإجراء المطلوب). هو المقياس اللي بيقرر إذا كانت الحملة مربحة ولا لا.',
+ points:['CPA لازم يكون أقل من هامش الربح للمنتج','Target CPA: هدف تحسين بتحدده للخوارزمية','تقليل CPA = تحسين Conversion Rate أو Landing Page أو الإعلان'],
+ example:'صرفت 10,000 جنيه واشترى 50 عميل. CPA = 10,000/50 = 200 جنيه للعميل. لو سعر المنتج 500 جنيه وتكلفته 100 = هامش 400 جنيه. 400-200=200 جنيه ربح صافي. الحملة مربحة.',
+ formula:'CPA = Total Ad Spend ÷ Number of Acquisitions',
+ tip:'CPA ارتفع؟ ابحث عن السبب قبل ما توقف الحملة. ممكن يكون مشكلة في الـ Landing Page أو Ad Fatigue أو المنافسة زادت.',
+ bizz:'الميديا باير الناجح بيحفظ Target CPA لكل منتج زي ما بيحفظ رقمه. ده الأساس.',
+ related:['ROAS','CPL','Conversion','Bid Strategy']},
+
+{id:'lookalike', en:'Lookalike Audience', ar:'الجمهور المشابه', icon:'👥', c:'var(--a5)', bg:'rgba(0,212,255,.12)',
+ badge:'استهداف', badgeC:'rgba(0,212,255,.12)', badgeBC:'rgba(0,212,255,.3)',
+ short:'المنصة بتلاقيلك ناس زي عملاءك الحاليين',
+ def:'Lookalike Audience هو جمهور بتنشئه المنصة (Meta, TikTok, etc.) بناءً على قاعدة بيانات موجودة عندك (Custom Audience) — وبتلاقي ناس لديهم نفس الخصائص والسلوكيات لعملاءك الحاليين.',
+ points:['الـ Source (قاعدة البيانات) لازم تكون جيدة: أقل من 1000 شخص مش كافي','النسبة 1% = أكثر تشابهاً، 10% = أكبر جمهوراً','أفضل Source: عملاء اشتروا بالفعل'],
+ example:'عندك 500 عميل اشتروا منك. بترفعهم على Meta → بيبني Lookalike 1% بيكون فيه الناس الأشبه بعملاءك في مصر مثلاً (حوالي 100,000-200,000 شخص). دول أكثر احتمالاً يشتروا من أي جمهور Broad.',
+ tip:'Lookalike 1% قوي لكن صغير. لو ميزانيتك كبيرة — جرب 1-3% أو حتى 3-5%.',
+ bizz:'Lookalike هو "clone" للعميل المثالي على نطاق واسع. ده من أقوى أدوات الـ Scaling.',
+ related:['Custom Audience','Audience Targeting','Cold Audience','Scaling']},
+
+{id:'scaling', en:'Scaling', ar:'توسيع الحملة', icon:'📈', c:'var(--a4)', bg:'rgba(255,181,71,.12)',
+ badge:'نمو', badgeC:'rgba(255,181,71,.12)', badgeBC:'rgba(255,181,71,.3)',
+ short:'ضاعف ميزانية الحملات الناجحة بذكاء',
+ def:'Scaling هو زيادة ميزانية الحملة الناجحة لتحقيق نتائج أكبر مع الحفاظ على نفس أداء الـ ROAS والـ CPA. هو الهدف النهائي لأي ميديا باير.',
+ points:['Vertical Scaling: رفع الميزانية تدريجياً (20-30% كل 3-5 أيام)','Horizontal Scaling: جماهير جديدة + منصات جديدة','الـ Scaling السريع ممكن يخرب أداء الحملة'],
+ example:'حملة ناجحة بميزانية 500 جنيه يومياً:\n• أسبوع 1: 500 جنيه — ROAS 5x ✓\n• أسبوع 2: 650 جنيه — ROAS 4.8x ✓\n• أسبوع 3: 850 جنيه — ROAS 4.5x ✓\n• أسبوع 4: 1,100 جنيه — ROAS 4x ✓\nتدريجي وآمن.',
+ tip:'القاعدة الذهبية: زود الميزانية بـ 20% كل 3-5 أيام كحد أقصى. الزيادة السريعة بترباك الخوارزمية.',
+ bizz:'الـ Scaling هو حلم كل صاحب بزنس. لكن قبل تعمل Scale — لازم تتأكد إن عندك: منتج + Fulfillment + Team يقدروا يستوعبوا الطلبات الزيادة.',
+ related:['Budget','ROAS','CPA','Winning Ad']},
+
+{id:'ad_fatigue', en:'Ad Fatigue', ar:'إجهاد الإعلان', icon:'😴', c:'var(--a2)', bg:'rgba(255,107,138,.12)',
+ badge:'تحدي', badgeC:'rgba(255,107,138,.12)', badgeBC:'rgba(255,107,138,.3)',
+ short:'لما الجمهور يتشبع من إعلانك ويبدأ أداؤه يقل',
+ def:'Ad Fatigue بيحصل لما نفس الجمهور يشوف نفس الإعلان كتير أوي — فيبدأوا يتجاهلوه أو يخبوه أو حتى يشتكوا منه. النتيجة: CTR ينزل، CPC يرتفع، والأداء يضعف.',
+ points:['علامات الـ Fatigue: CTR نازل، Frequency عالي (+3)، CPC رايح للأعلى','الحل: عمل Creatives جديدة كل 2-4 أسابيع','Refresh المحتوى مش ضرورة تغيير الـ Targeting'],
+ example:'إعلان شغال بـ CTR 2% وCPA 100 جنيه. بعد 3 أسابيع: CTR نزل لـ 0.8% وCPA وصل 200 جنيه. Frequency = 4.5 (يعني كل شخص شاف الإعلان 4.5 مرة). هنا Ad Fatigue واضح.',
+ tip:'احتفظ بـ Creative Calendar — خطة دورية لتجديد الإعلانات. أفضل تجهز 5-10 Creatives قبل ما تشغل الحملة.',
+ bizz:'الإعلانات مش سرمدية. حتى أنجح Winning Ad في التاريخ هيوصل لـ Fatigue في النهاية. العمل الدائم على Creatives جديدة هو ما يحافظ على الأداء.',
+ related:['Frequency','Ad Creative','CTR','Optimization']},
+
+{id:'bid_strategy', en:'Bid Strategy', ar:'استراتيجية المزايدة', icon:'⚖️', c:'var(--a1)', bg:'rgba(124,111,255,.14)',
+ badge:'استراتيجي', badgeC:'rgba(124,111,255,.12)', badgeBC:'rgba(124,111,255,.3)',
+ short:'إزاي بتزايد على الإعلانات للحصول على أفضل نتائج',
+ def:'Bid Strategy هي طريقة بتحدد فيها لـ Meta/Google كيف تصرف ميزانيتك لتحقيق هدفك. مختلف بيعطيك نتائج مختلفة حسب هدفك والمرحلة.',
+ points:['Lowest Cost: الخوارزمية تصرف بأقل تكلفة ممكنة (للمبتدئين)','Cost Cap: تحدد أقصى CPA مستعد تدفعه','Bid Cap: تحدد أقصى مزايدة في كل impression','ROAS Target: هدف ROAS محدد للخوارزمية'],
+ example:'لو بتبيع منتج بـ 500 جنيه:\n• هامش الربح 200 جنيه\n• Target CPA = 100 جنيه\n• Cost Cap = 100 جنيه\nده بيقول للخوارزمية "ما تصرفيش أكثر من 100 جنيه على كل عملية شراء".',
+ tip:'للمبتدئين: ابدأ بـ Lowest Cost. مع الخبرة انتقل لـ Cost Cap أو ROAS Target.',
+ bizz:'Bid Strategy الخطأ ممكن يضيع ميزانيتك كلها من غير نتائج. افهمها كويس قبل ما تشغل حملات بميزانية كبيرة.',
+ related:['Budget','CPA','ROAS','Campaign Optimization']},
+]
+};
+
+const kpisData = [
+  {abbr:'CTR',full:'Click Through Rate',ar:'معدل النقر',formula:'(Clicks ÷ Impressions) × 100',tip:'كل ما زاد الإعلان أجذب — الطبيعي 1-3% على Meta',id:'ctr'},
+  {abbr:'CPC',full:'Cost Per Click',ar:'تكلفة النقرة',formula:'Ad Spend ÷ Total Clicks',tip:'أقل = أفضل. لكن مش على حساب جودة النقرات',id:'cpc'},
+  {abbr:'CPM',full:'Cost Per Mille',ar:'تكلفة ألف ظهور',formula:'(Spend ÷ Impressions) × 1,000',tip:'مقياس مناسب لحملات الـ Awareness',id:'cpm'},
+  {abbr:'CPA',full:'Cost Per Acquisition',ar:'تكلفة الاكتساب',formula:'Ad Spend ÷ Conversions',tip:'المقياس الأهم — لازم يكون أقل من هامش الربح',id:'cpa_media'},
+  {abbr:'ROAS',full:'Return On Ad Spend',ar:'عائد الإعلانات',formula:'Revenue ÷ Ad Spend',tip:'3x = جيد، 5x+ = ممتاز. يختلف حسب هامش الربح',id:'roas'},
+  {abbr:'CVR',full:'Conversion Rate',ar:'معدل التحويل',formula:'(Conversions ÷ Visitors) × 100',tip:'2-5% للتجارة الإلكترونية. أقل من 1% = مشكلة في Landing Page',id:'ctr'},
+  {abbr:'LTV',full:'Lifetime Value',ar:'قيمة العميل مدى الحياة',formula:'Avg Order × Purchase Frequency × Retention',tip:'LTV أعلى من CAC = بزنس صحي ومستدام',id:'retention'},
+  {abbr:'CAC',full:'Customer Acquisition Cost',ar:'تكلفة اكتساب العميل',formula:'Total Marketing Spend ÷ New Customers',tip:'LTV يلزم يكون 3x على الأقل من CAC عشان البزنس يكون مستدام',id:'cpa_media'},
+];
+
+const platforms = [
+  {ico:'📘',name:'Meta Ads',col:'#4267B2',desc:'الأقوى في الاستهداف الديموجرافي والاهتمامات — فيسبوك + انستجرام',tags:[{t:'B2C',c:'rgba(66,103,178,.2)',tc:'#6d8fc5'},{t:'Retargeting',c:'rgba(66,103,178,.15)',tc:'#6d8fc5'},{t:'Lookalike',c:'rgba(66,103,178,.12)',tc:'#6d8fc5'}]},
+  {ico:'🔴',name:'Google Ads',col:'#EA4335',desc:'بيستهدف الناس اللي بتدور على حاجة تحديداً — أعلى نية شراء',tags:[{t:'Search Intent',c:'rgba(234,67,53,.15)',tc:'#e57373'},{t:'YouTube',c:'rgba(234,67,53,.12)',tc:'#e57373'},{t:'Display',c:'rgba(234,67,53,.1)',tc:'#e57373'}]},
+  {ico:'🎵',name:'TikTok Ads',col:'#010101',desc:'وصول ضخم بتكلفة أقل — الأفضل للجمهور الشاب وMOF Creatives',tags:[{t:'Gen Z',c:'rgba(255,0,80,.15)',tc:'#ff4d6d'},{t:'Viral',c:'rgba(255,0,80,.12)',tc:'#ff4d6d'},{t:'UGC',c:'rgba(255,0,80,.1)',tc:'#ff4d6d'}]},
+  {ico:'💼',name:'LinkedIn Ads',col:'#0077b5',desc:'الأفضل لـ B2B والخدمات المهنية وحملات التوظيف',tags:[{t:'B2B',c:'rgba(0,119,181,.15)',tc:'#5b9fd4'},{t:'Professionals',c:'rgba(0,119,181,.12)',tc:'#5b9fd4'}]},
+  {ico:'👻',name:'Snapchat Ads',col:'#FFFC00',desc:'قوي في الخليج — خصوصاً السعودية والإمارات للجمهور الشاب',tags:[{t:'KSA',c:'rgba(255,252,0,.15)',tc:'#c8c800'},{t:'Youth',c:'rgba(255,252,0,.12)',tc:'#c8c800'}]},
+  {ico:'▶️',name:'YouTube Ads',col:'#FF0000',desc:'إعلانات فيديو قبل المحتوى وأثناءه — مناسب لـ Awareness و Consideration',tags:[{t:'Video',c:'rgba(255,0,0,.15)',tc:'#ff6666'},{t:'Pre-roll',c:'rgba(255,0,0,.12)',tc:'#ff6666'}]},
+];
+
+const bizzData = [
+{icon:'💡',title:'Product-Market Fit',color:'var(--a1)',short:'منتجك لازم يحل مشكلة حقيقية لناس كتير بيدفعوا عليها',detail:'PMF هو اللحظة اللي بيقول فيها السوق "نعم هذا ما أريده!" — لما عملاءك يشتروا من غير ما تقنعهم كتير، ويوصوا بيك لغيرهم، ولما تقلل إعلاناتك يفضل في مبيعات. Marc Andreessen قال: "الـ PMF هو الهدف الأول الوحيد للـ Startup في أول سنين."',law:'مبدأ أساسي'},
+{icon:'🔢',title:'قانون باريتو 80/20',color:'var(--a4)',short:'80% من نتائجك بتيجي من 20% من جهودك',detail:'في التسويق: 20% من عملاءك بيجيبوا 80% من إيراداتك. 20% من منتجاتك بتجيب 80% من المبيعات. 20% من إعلاناتك بيجيب 80% من النتائج. الذكاء هو إنك تحدد الـ 20% دي وتضاعف تركيزك عليها.',law:'Pareto Principle'},
+{icon:'📣',title:'قاعدة 7 نقاط التواصل',color:'var(--a5)',short:'الناس محتاجة تشوف رسالتك 7 مرات قبل ما تشتري',detail:'الدراسات بتقول إن العميل المحتمل محتاج يرى أو يسمع عن منتجك في المتوسط 7 مرات قبل ما يقرر يشتري. ده معناه: إعلان واحد مش كافي. محتاج تكون موجود في أكثر من مكان وتتكلم للجمهور أكثر من مرة.',law:'Rule of 7'},
+{icon:'🧲',title:'Inbound vs Outbound',color:'var(--a2)',short:'جذب العملاء بدلاً من ملاحقتهم',detail:'Outbound Marketing: إعلانات تروح للناس بالقوة (TV، Banner Ads، Cold Calls). Inbound Marketing: محتوى قيم يجذب الناس إليك (SEO، Blog، YouTube، Social Media). الـ Inbound أقل تكلفة وأعلى ثقة على المدى البعيد.',law:'HubSpot Method'},
+{icon:'🎯',title:'Jobs To Be Done',color:'var(--a3)',short:'الناس مش بتشتري منتجات — بتوظفها لتنجز مهمة',detail:'Clayton Christensen قدم هذه النظرية: الناس "بتوظف" منتجاتك لتنجز "وظيفة" معينة في حياتها. مثال: الناس مش بتشتري مثقاب — بتشتري فكرة "وجود ثقب في الحائط". فهم الـ Job بيغير طريقة تسويقك بالكامل.',law:'Clayton Christensen'},
+{icon:'🔑',title:'Value Proposition Canvas',color:'var(--a4)',short:'خريطة لمطابقة منتجك مع احتياجات الجمهور',detail:'أداة استراتيجية بتضمن إن منتجك بيحل مشاكل جمهورك الحقيقية. الجانب الأيمن: Customer Profile (وظائف العميل، مشاكله، مكاسبه). الجانب الأيسر: Value Map (منتجاتك، كيف بتحل مشاكله، كيف بتحقق مكاسبه).',law:'Osterwalder'},
+{icon:'📊',title:'Marketing Funnel الحديث',color:'var(--a1)',short:'المسار من الغريب للعميل المخلص في 5 خطوات',detail:'الفانل الحديث مش 4 خطوات زي AIDA القديمة. هو: Awareness (وعي) → Consideration (تقييم) → Purchase (شراء) → Retention (احتفاظ) → Advocacy (ترويج). الشركات الناجحة بتستثمر في كل المراحل مش بس الـ Awareness.',law:'Full Funnel Strategy'},
+{icon:'💰',title:'ضاعف قيمة عميلك (LTV)',color:'var(--a3)',short:'العميل الواحد يستحق أكتر من مجرد عملية شراء',detail:'LTV (Lifetime Value) هو إجمالي ما بيصرفه العميل طول علاقته بيك. لو عميل بيشتري منك 3 مرات في السنة بمتوسط 500 جنيه لمدة 3 سنين = LTV 4,500 جنيه. لما تعرف الـ LTV — ممكن تصرف أكتر على اكتساب العميل لأنك عارف قيمته الحقيقية.',law:'Customer Lifetime Value'},
+{icon:'🚀',title:'Growth Hacking',color:'var(--a2)',short:'نمو سريع بأفكار إبداعية وتكلفة منخفضة',detail:'Growth Hacking هو تفكير مختلف في النمو — مش بالطرق التقليدية. Dropbox نما بـ "ادعو صاحب واحصلوا على مساحة مجانية". Airbnb استخدم Craigslist للوصول لجمهوره. PayPal دفع 10 دولار لكل شخص يسجل. الإبداع في النمو بديل عن الإنفاق الضخم.',law:'Sean Ellis'},
+];
+
+const roadmapSteps = [
+  {phase:'المرحلة الأولى',title:'🧠 أساسيات التسويق وريادة الأعمال',desc:'قبل ما تتعلم أي أداة — افهم: ليه التسويق موجود؟ كيف يفكر العميل؟ ما هو البزنس الناجح؟',weeks:'4-6 أسابيع',color:'var(--a1)',tags:['Marketing Basics','Customer Psychology','Business Model','Problem-Solution Fit'],resources:['كتاب: $100M Offers — Alex Hormozi','قناة: Marketing Mania','كتاب: Marketing Management — Kotler']},
+  {phase:'المرحلة الثانية',title:'📱 السوشيال ميديا والمحتوى',desc:'تعلم كيف تبني حضور رقمي — محتوى قيم + تفاعل + بناء جمهور.',weeks:'4-6 أسابيع',color:'var(--a5)',tags:['Content Strategy','Reels','Copywriting','Community Management','Instagram','TikTok'],resources:['كورس: Meta Blueprint (مجاني)','قناة: Gary Vaynerchuk','كتاب: Jab, Jab, Jab, Right Hook']},
+  {phase:'المرحلة الثالثة',title:'✍️ Copywriting وكتابة الإعلانات',desc:'فن الكلمة اللي بتبيع. من هيدلاين الإعلان للـ Landing Page للإيميل — الكلمات هي الأساس.',weeks:'3-4 أسابيع',color:'var(--a4)',tags:['Ad Copy','Headlines','AIDA Formula','Hooks','Storytelling','Email Copy'],resources:['كتاب: Influence — Robert Cialdini','كتاب: Ogilvy on Advertising','كورس: CopyHackers']},
+  {phase:'المرحلة الرابعة',title:'🎯 Meta Ads من الصفر للاحتراف',desc:'المنصة الأهم للبداية. هيكل الحملات، الاستهداف، التحسين، والـ Scaling.',weeks:'4-8 أسابيع',color:'var(--a2)',tags:['Ads Manager','Pixel Setup','Audience','Campaign Structure','A/B Testing','Scaling'],resources:['كورس: Meta Blueprint (مجاني)','قناة: Ben Heath','قناة: Justin Lalonde']},
+  {phase:'المرحلة الخامسة',title:'📊 التحليل والقرارات المبنية على بيانات',desc:'قراءة الأرقام وفهمها واتخاذ قرارات صح. ده اللي يفرق الاحترافي.',weeks:'3-4 أسابيع',color:'var(--a3)',tags:['Google Analytics','Meta Insights','KPIs','Reporting','Data Decisions','Attribution'],resources:['Google Analytics Academy (مجاني)','كتاب: Measure What Matters','دورة: Google Data Studio']},
+  {phase:'المرحلة السادسة',title:'🚀 التخصص والبناء المهني',desc:'اختار تخصص: Media Buyer / Content Creator / SEO / Email Marketing وابني Portfolio حقيقي.',weeks:'مستمر',color:'var(--a4)',tags:['Freelancing','Portfolio','Case Studies','LinkedIn','Personal Brand','Networking'],resources:['منصة: Upwork و Freelancer','اعمل Case Studies من مشاريع حقيقية','ابني Personal Brand على LinkedIn']},
+];
+
+const quizQ = [
+  {q:"What is the formula for ROAS?",opts:["Spend ÷ Revenue","Revenue ÷ Ad Spend","Clicks ÷ Impressions","Conversions ÷ Visitors"],ans:1,exp:"ROAS = Revenue ÷ Ad Spend. لو صرفت 1000 جنيه وجبت 5000، ROAS = 5x. كل جنيه رجع بـ 5 جنيه."},
+  {q:"ما الفرق بين Reach وImpressions؟",opts:["مفيش فرق، نفس المعنى","Reach = عدد الأشخاص الفريدين، Impressions = إجمالي مرات الظهور","Impressions = أشخاص، Reach = مرات","Reach للمجاني، Impressions للمدفوع"],ans:1,exp:"Reach = عدد الأشخاص المختلفين اللي شافوا إعلانك. Impressions = إجمالي مرات الظهور بما فيها نفس الشخص أكثر من مرة. Frequency = Impressions ÷ Reach."},
+  {q:"What is A/B Testing used for?",opts:["حساب ميزانية الإعلان","مقارنة نسختين لمعرفة أيهم أحسن أداء","تحسين SEO","تحديد الجمهور المستهدف"],ans:1,exp:"A/B Testing هو مقارنة نسختين مختلفتين (A و B) من إعلان أو صفحة أو إيميل لمعرفة أيهم يحقق نتائج أفضل."},
+  {q:"ما هو الـ Customer Persona؟",opts:["قاعدة بيانات العملاء الحاليين","شخصية وهمية تمثل عميلك المثالي بتفاصيله","قائمة بأسعار المنتجات","تحليل المنافسين"],ans:1,exp:"Customer Persona هي شخصية وهمية مفصلة تمثل العميل المثالي — بتشمل العمر، المهنة، الاهتمامات، المشاكل، والسلوك. بتساعدك تكتب إعلانات تتكلم لقلبه مباشرة."},
+  {q:"What does 'Cold Audience' mean in advertising?",opts:["عملاء قدامى رجعوا","جمهور لا يعرفك بعد","جمهور في دول باردة","إعلانات بدون استهداف"],ans:1,exp:"Cold Audience = جمهور بارد — ناس مش عارفاك خالص. بتحتاج فيهم إعلانات Awareness. الإعلان ليه لازم يعرّفهم بيك ويوضح لهم القيمة."},
+  {q:"ما معنى LTV في التسويق؟",opts:["Long Term View","Latest Traffic Value","Lifetime Value — قيمة العميل مدى الحياة","Landing Traffic Volume"],ans:2,exp:"LTV = Lifetime Value = إجمالي ما بيصرفه العميل طول علاقته مع بزنسك. مهم جداً لأنه بيحدد قد إيه تقدر تصرف على اكتساب العميل."},
+  {q:"What is the main purpose of a Landing Page?",opts:["عرض كل منتجات البزنس","التحويل — حمل الزائر على عمل إجراء واحد محدد","تحسين SEO","عرض آراء العملاء"],ans:1,exp:"Landing Page مصممة لهدف واحد فقط: حمل الزائر على عمل إجراء محدد (شراء / تسجيل / تواصل). خالية من الـ Distractions عشان تركز انتباه الزائر."},
+  {q:"ما هو الـ USP؟",opts:["Unique Social Profile","Upper Sales Position","Unique Selling Proposition — الميزة التنافسية الفريدة","Universal Strategy Plan"],ans:2,exp:"USP = Unique Selling Proposition = الإجابة على 'ليه تختارني أنا وليس المنافس؟' هو الحاجة الفريدة اللي بتقدمها للسوق."},
+  {q:"متى تلجأ للـ Retargeting؟",opts:["لاستهداف جمهور جديد كلياً","لاستهداف من تفاعل مع بزنسك مسبقاً","للحملات على جوجل فقط","لزيادة الـ Impressions"],ans:1,exp:"Retargeting للناس اللي سبق تفاعلوا مع بزنسك — زاروا موقعك، تفاعلوا مع صفحتك، أو حتى ضافوا منتج للكارت. هم الأكثر احتمالاً للشراء."},
+  {q:"ما هو الـ Bounce Rate؟",opts:["معدل النقر على الإعلانات","نسبة الزوار اللي دخلوا صفحة وخرجوا بدون تفاعل","عدد مرات ظهور الإعلان","معدل تحميل الصفحة"],ans:1,exp:"Bounce Rate = نسبة الزوار اللي دخلوا صفحة وخرجوا بدون ما يعملوا أي تفاعل. Bounce Rate عالي ممكن يكون مشكلة في محتوى الصفحة أو سرعة التحميل."},
+  {q:"What is 'Ad Fatigue'?",opts:["إجهاد الميديا باير من العمل","عندما يتشبع الجمهور من رؤية نفس الإعلان مراراً","عندما ينتهي Budget الإعلان","عندما يكون CTR منخفض جداً"],ans:1,exp:"Ad Fatigue = إجهاد الإعلان — لما الناس تشوف نفس الإعلان كتير فيبدأوا يتجاهلوه. العلامات: CTR نازل + Frequency عالي (أكثر من 3) + CPC رايح للأعلى."},
+  {q:"ما هو الـ Lookalike Audience؟",opts:["جمهور أعيد استهدافه","جمهور يشبه عملاءك الحاليين تنشئه المنصة","قائمة عملاء مرفوعة يدوياً","جمهور من نفس البلد"],ans:1,exp:"Lookalike Audience = المنصة تلاقي ناس لديهم نفس خصائص عملاءك الحاليين. أنت ترفع Custom Audience والمنصة تبحث عن أشباههم."},
+  {q:"في هيكل Meta Ads، ما ترتيب المستويات الصحيح؟",opts:["Ad → Ad Set → Campaign","Campaign → Ad Set → Ad","Ad Set → Campaign → Ad","Campaign → Ad → Ad Set"],ans:1,exp:"الهيكل الصحيح: Campaign (تحدد الهدف) → Ad Set (تحدد الجمهور والميزانية) → Ad (الإعلان الفعلي). كل مستوى بيتحكم في جانب مختلف."},
+  {q:"ما هي قاعدة الـ 7 Touchpoints؟",opts:["الإعلان لازم يكون 7 ثواني","العميل محتاج يرى رسالتك 7 مرات قبل الشراء","استخدم 7 منصات مختلفة","ميزانية الإعلان × 7"],ans:1,exp:"قاعدة الـ 7 بتقول إن العميل المحتمل محتاج يرى أو يسمع عن منتجك 7 مرات في المتوسط قبل ما يقرر يشتري. ده معناه إن الإعلان الواحد مش كافي."},
+  {q:"What is Content Marketing?",opts:["إعلانات مدفوعة على المنصات","إنشاء محتوى قيم مجاني لجذب الجمهور وبناء الثقة","تصميم الإعلانات البصرية","إدارة قوائم الإيميل"],ans:1,exp:"Content Marketing = إنشاء محتوى قيم ومجاني (مقالات، فيديوهات، بودكاست) لجمهورك عشان تجذبهم، تبني ثقتهم، وتحولهم لعملاء بدون إعلانات مباشرة."},
+];
+
+// ══════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════
+function renderGrid(id, terms) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = terms.map(t => `
+    <div class="tcard" style="--tc-c:${t.c};--tc-g1:${t.bg};" onclick="openModal('${t.id}')">
+      <div class="ticon" style="background:${t.bg};">${t.icon}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="ten">${t.en}</div>
+        <div class="tar">${t.ar}</div>
+        <div class="tdesc">${t.short}</div>
+      </div>
+      <div class="tclick">اضغط للتفاصيل ←</div>
+    </div>`).join('');
+}
+
+function filterGrid(id, q) {
+  const src = id==='bg'?allTerms.basics:id==='dg'?allTerms.digital:allTerms.mediabuying;
+  const f = q.trim().toLowerCase();
+  const filtered = f ? src.filter(t=>t.en.toLowerCase().includes(f)||t.ar.includes(f)||t.short.includes(f)) : src;
+  const el = document.getElementById(id);
+  el.innerHTML = filtered.map(t=>`
+    <div class="tcard" style="--tc-c:${t.c};--tc-g1:${t.bg};" onclick="openModal('${t.id}')">
+      <div class="ticon" style="background:${t.bg};">${t.icon}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="ten">${t.en}</div>
+        <div class="tar">${t.ar}</div>
+        <div class="tdesc">${t.short}</div>
+      </div>
+      <div class="tclick">اضغط للتفاصيل ←</div>
+    </div>`).join('');
+}
+
+function renderKPIs() {
+  document.getElementById('kpi-grid').innerHTML = kpisData.map(k=>`
+    <div class="kpi-c" onclick="openModal('${k.id}')">
+      <div class="kpi-abbr">${k.abbr}</div>
+      <div class="kpi-full">${k.full}</div>
+      <div class="kpi-ar">${k.ar}</div>
+      <div class="kpi-formula">${k.formula}</div>
+      <div class="kpi-tip">${k.tip}</div>
+    </div>`).join('');
+}
+
+function renderPlatforms() {
+  document.getElementById('plat-grid').innerHTML = platforms.map(p=>`
+    <div class="plat-c" style="border-color:${p.col}22;">
+      <div class="plat-ico">${p.ico}</div>
+      <div class="plat-name" style="color:${p.col};">${p.name}</div>
+      <div class="plat-desc">${p.desc}</div>
+      <div class="plat-tags">${p.tags.map(t=>`<span class="plat-tag" style="background:${t.c};color:${t.tc};">${t.t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function renderBizz() {
+  document.getElementById('biz-grid').innerHTML = bizzData.map(b=>`
+    <div class="biz-c" style="border-color:${b.color}22;background:linear-gradient(135deg,var(--card),var(--card2));" onclick="openBizzModal(this,'${b.title}',\`${b.detail}\`,'${b.law}','${b.color}')">
+      <div class="biz-icon">${b.icon}</div>
+      <div class="biz-title" style="color:${b.color};">${b.title}</div>
+      <div class="biz-short">${b.short}</div>
+      <div class="biz-law" style="background:${b.color}18;color:${b.color};">${b.law}</div>
+    </div>`).join('');
+}
+
+function renderRoadmap() {
+  document.getElementById('rm-steps').innerHTML = roadmapSteps.map(s=>`
+    <div class="rm-step" style="--sc:${s.color};">
+      <div class="rm-dot"></div>
+      <div class="rm-phase">${s.phase} · ${s.weeks}</div>
+      <div class="rm-title">${s.title}</div>
+      <div class="rm-desc">${s.desc}</div>
+      <div class="rm-tags">${s.tags.map(t=>`<span class="rm-tag">${t}</span>`).join('')}</div>
+      <div class="rm-week">📚 مصادر مقترحة: ${s.resources.join(' • ')}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════
+// MODAL
+// ══════════════════════
+function findTerm(id) {
+  return [...allTerms.basics, ...allTerms.digital, ...allTerms.mediabuying].find(t=>t.id===id);
+}
+
+function openModal(id) {
+  const t = findTerm(id);
+  if (!t) return;
+  document.getElementById('m-badge').textContent = t.badge;
+  document.getElementById('m-badge').style.cssText = `background:${t.bg};color:${t.c};border-color:${t.c}55;`;
+  document.getElementById('m-en').textContent = t.en;
+  document.getElementById('m-en').style.color = t.c;
+  document.getElementById('m-ar').textContent = t.ar;
+
+  let html = `
+    <div class="m-block">
+      <h4>📖 التعريف الكامل</h4>
+      <div class="highlight-box"><p>${t.def.replace(/\n/g,'<br>')}</p></div>
+    </div>`;
+
+  if (t.points) html += `
+    <div class="m-block">
+      <h4>💡 النقاط الأساسية</h4>
+      <ul>${t.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+    </div>`;
+
+  if (t.example) html += `
+    <div class="m-block">
+      <h4>📌 مثال عملي</h4>
+      <div class="highlight-box" style="background:rgba(0,212,255,.05);border-color:rgba(0,212,255,.15);">
+        <p style="direction:ltr;text-align:left;white-space:pre-line;">${t.example}</p>
+      </div>
+    </div>`;
+
+  if (t.formula) html += `
+    <div class="m-block">
+      <h4>🧮 المعادلة</h4>
+      <div class="formula-box">${t.formula}</div>
+    </div>`;
+
+  if (t.tip) html += `
+    <div class="m-block">
+      <h4>⚡ نصيحة ذهبية</h4>
+      <div class="tip-box"><p>${t.tip}</p></div>
+    </div>`;
+
+  if (t.bizz) html += `
+    <div class="m-block">
+      <div class="bizz-box">
+        <h5>🚀 الربط بريادة الأعمال</h5>
+        <p>${t.bizz}</p>
+      </div>
+    </div>`;
+
+  if (t.related) html += `
+    <div class="m-block">
+      <h4>🔗 مصطلحات مرتبطة</h4>
+      <div class="related-tags">${t.related.map(r=>`<span class="related-tag" onclick="findAndOpen('${r}')">${r}</span>`).join('')}</div>
+    </div>`;
+
+  document.getElementById('m-body').innerHTML = html;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openBizzModal(el, title, detail, law, color) {
+  document.getElementById('m-badge').textContent = law;
+  document.getElementById('m-badge').style.cssText = `background:${color}18;color:${color};border-color:${color}44;`;
+  document.getElementById('m-en').textContent = title;
+  document.getElementById('m-en').style.color = color;
+  document.getElementById('m-ar').textContent = law;
+  document.getElementById('m-body').innerHTML = `
+    <div class="m-block">
+      <h4>📖 الشرح التفصيلي</h4>
+      <div class="highlight-box"><p>${detail}</p></div>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// Funnel and audience modals
+const funnelData = {
+  awareness_m:{title:'🌟 Awareness — مرحلة الوعي',ar:'أول لقاء مع الجمهور',color:'var(--a1)',def:'Awareness هي المرحلة اللي الجمهور فيها يعرف إنك موجود لأول مرة. هدف الإعلان هنا مش البيع — هو الانطباع الأول القوي.',points:['الرسالة لازم تكون بسيطة ومميزة','محتوى: فيديو قصير، Reel، صور جذابة','مقياس النجاح: Reach، Impressions، Brand Recall'],bizz:'في ريادة الأعمال: الـ Awareness مرحلة بناء، مش مرحلة حصاد. استثمر فيها بثبات.'},
+  interest_m:{title:'🤔 Interest — مرحلة الاهتمام',ar:'الجمهور بيهتم ويتعرف أكثر',color:'var(--a5)',def:'في مرحلة الـ Interest، الجمهور بدأ يهتم بما تقدمه. بدأوا يتابعوا، يقرأوا، يشوفوا المحتوى. هنا وقت إنك تثبت قيمتك.',points:['المحتوى المناسب: مقارنات، شرح المميزات، قصص نجاح','الهدف: بناء الثقة وشرح الـ Value Proposition','مقياس: Engagement Rate، Time on Page، Video Views'],bizz:'قاعدة: "البيع يبدأ بعد 7 نقاط تواصل." مرحلة الـ Interest هي بناء هذه النقاط.'},
+  desire_m:{title:'😍 Desire — مرحلة الرغبة',ar:'الجمهور عايز المنتج بس محتاج دفعة',color:'var(--a4)',def:'في مرحلة الـ Desire، الجمهور بدأ يتمنى امتلاك منتجك. بدأوا يتخيلوا أنفسهم بيستخدموه. هنا وقت تقوي الرغبة بعروض وتيستيمونيالز.',points:['استخدم Social Proof: آراء عملاء + نتائج حقيقية','أوضح الفرق قبل وبعد','اخلق إحساس بالإلحاح أو الندرة'],bizz:'آراء العملاء (Testimonials) في هذه المرحلة أقوى 10x من أي إعلان.'},
+  action_m:{title:'✅ Action — مرحلة القرار',ar:'وقت الشراء والتحويل',color:'var(--a3)',def:'مرحلة Action هي اللحظة الحاسمة — الجمهور على وشك يشتري. مهمتك هنا: إزالة كل عقبة وتسهيل عملية الشراء لأقصى درجة.',points:['CTA واضح وسهل الضغط','عملية دفع سلسة وسريعة (أقل خطوات ممكنة)','ضمان استرداد يقلل الخوف من المخاطرة'],bizz:'70% من الـ Cart Abandonment بيحصل بسبب عملية دفع معقدة. ابسط كل خطوة.'},
+  loyalty_m:{title:'❤️ Loyalty — مرحلة الولاء',ar:'العميل يرجع ويجيب ناس تانية',color:'var(--a2)',def:'Loyalty هي المرحلة اللي بيبقى فيها العميل عندك مش بس يشتري — بيروّج ليك. ده أرخص وأقوى تسويق.',points:['برامج الولاء: خصومات للعملاء المتكررين','اطلب Review بعد الشراء','Referral Program: امنح العميل حافز يجيب صاحبه'],bizz:'Net Promoter Score (NPS) هو مقياس مدى احتمال توصية العميل بيك. أفضل مقياس لصحة البزنس.'},
+  cold_aud:{title:'❄️ Cold Audience — الجمهور البارد',ar:'ناس مش عارفاك خالص',color:'var(--a1)',def:'Cold Audience هم الناس اللي مش عارفينك ومفيش أي تفاعل سابق بينك وبينهم.',points:['الإعلان ليهم: Awareness قبل البيع','محتاج Hook قوي في أول 3 ثواني','لا تحاول تبيع مباشرة — عرّفهم بيك أولاً'],bizz:'Cold Outreach في الـ B2B هو نفس الفكرة — التعريف قبل البيع.'},
+  warm_aud:{title:'🌤️ Warm Audience — الجمهور الدافي',ar:'تفاعلوا معاك من قبل',color:'var(--a4)',def:'Warm Audience هم الناس اللي تفاعلوا مع بزنسك — شافوا فيديوهاتك، تابعوا صفحتك، زاروا موقعك.',points:['هم يعرفونك → ابدأ بالـ Value و Social Proof','أرخص CPA من الـ Cold Audience','مناسبين جداً للـ Retargeting'],bizz:'80% من مبيعاتك هتيجي من Warm Audience. لا تهمل بناءه.'},
+  hot_aud:{title:'🔥 Hot Audience — الجمهور الساخن',ar:'جاهزين للشراء تقريباً',color:'var(--a2)',def:'Hot Audience هم الناس اللي ضافوا للكارت، زاروا صفحة الشراء، أو طلبوا سعر. هم أقرب خطوة من قرار الشراء.',points:['الإعلان ليهم: عرض خاص + إلحاح','Urgency: "العرض ينتهي في 24 ساعة"','Social Proof اللحظية: "200 شخص اشتروا هذا الأسبوع"'],bizz:'الـ Abandoned Cart Email هو أقوى أداة للـ Hot Audience — بترجع 10-15% من المنسحبين.'},
+};
+
+function openFunnelModal(id) {
+  const d = funnelData[id];
+  if (!d) return;
+  document.getElementById('m-badge').textContent = 'Funnel';
+  document.getElementById('m-badge').style.cssText = `background:${d.color}18;color:${d.color};border-color:${d.color}44;`;
+  document.getElementById('m-en').textContent = d.title;
+  document.getElementById('m-en').style.color = d.color;
+  document.getElementById('m-ar').textContent = d.ar;
+  document.getElementById('m-body').innerHTML = `
+    <div class="m-block"><h4>📖 الشرح</h4><div class="highlight-box"><p>${d.def}</p></div></div>
+    ${d.points?`<div class="m-block"><h4>💡 النقاط المهمة</h4><ul>${d.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>`:''}
+    ${d.bizz?`<div class="m-block"><div class="bizz-box"><h5>🚀 ربط بريادة الأعمال</h5><p>${d.bizz}</p></div></div>`:''}`;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// Update funnel onclick to use new function
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.fs').forEach(el => {
+    const id = el.getAttribute('onclick');
+    if(id) el.setAttribute('onclick', id.replace('openModal(','openFunnelModal('));
+  });
+  document.querySelectorAll('.aud-c[onclick]').forEach(el => {
+    const id = el.getAttribute('onclick');
+    if(id) el.setAttribute('onclick', id.replace('openModal(','openFunnelModal('));
+  });
+});
+
+function findAndOpen(name) {
+  const all = [...allTerms.basics, ...allTerms.digital, ...allTerms.mediabuying];
+  const t = all.find(x => x.en.toLowerCase() === name.toLowerCase() || x.ar === name);
+  if (t) openModal(t.id);
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOut(e) {
+  if (e.target === document.getElementById('overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+// ══════════════════════
+// TABS
+// ══════════════════════
+function showTab(id, btn) {
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ══════════════════════
+// QUIZ
+// ══════════════════════
+let qi=0, qs=0, qa=false;
+function loadQ() {
+  if(qi>=quizQ.length){showResult();return;}
+  qa=false;
+  const q=quizQ[qi];
+  document.getElementById('qnum').textContent=`سؤال ${qi+1} من ${quizQ.length}`;
+  document.getElementById('qprog').style.width=`${((qi+1)/quizQ.length)*100}%`;
+  document.getElementById('qq').textContent=q.q;
+  document.getElementById('qfb').className='q-fb';
+  document.getElementById('qnext').style.display='none';
+  document.getElementById('qopts').innerHTML=q.opts.map((o,i)=>`<button class="q-opt" onclick="pickQ(${i})">${o}</button>`).join('');
+}
+function pickQ(i) {
+  if(qa)return; qa=true;
+  const q=quizQ[qi];
+  document.querySelectorAll('.q-opt').forEach(o=>o.disabled=true);
+  document.querySelectorAll('.q-opt')[i].className+= i===q.ans?' ok':' no';
+  if(i!==q.ans) document.querySelectorAll('.q-opt')[q.ans].className+=' ok';
+  const fb=document.getElementById('qfb');
+  if(i===q.ans){qs++;fb.className='q-fb ok show';fb.textContent='✅ إجابة صح! '+q.exp;}
+  else{fb.className='q-fb no show';fb.textContent='❌ إجابة خطأ. '+q.exp;}
+  document.getElementById('qscore').textContent=`النتيجة: ${qs}`;
+  if(qi<quizQ.length-1) document.getElementById('qnext').style.display='block';
+  else setTimeout(showResult,1500);
+}
+function nextQ(){qi++;loadQ();}
+function showResult(){
+  const p=Math.round(qs/quizQ.length*100);
+  const msg=p>=80?'🏆 ممتاز! أنت جاهز تتقدم للمرحلة الجاية':p>=60?'👍 كويس! راجع المصطلحات اللي فاتتك':'📚 استمر في المذاكرة وحاول تاني';
+  document.getElementById('quiz-card').innerHTML=`
+    <div style="text-align:center;padding:10px;">
+      <div style="font-size:3.5rem;margin-bottom:16px;">${p>=80?'🏆':p>=60?'👍':'📚'}</div>
+      <div style="font-family:'Tajawal',sans-serif;font-size:3rem;font-weight:900;color:var(--a3);">${qs}/${quizQ.length}</div>
+      <div style="color:var(--muted);margin:8px 0;">${p}% إجابات صح</div>
+      <div style="font-size:1rem;font-weight:700;margin:16px 0;color:var(--text);">${msg}</div>
+      <button class="btn-p" onclick="restartQ()" style="margin-top:16px;">🔄 حاول تاني</button>
+    </div>`;
+}
+function restartQ(){
+  qi=0;qs=0;qa=false;
+  document.getElementById('quiz-card').innerHTML=`
+    <div class="q-top"><span class="q-num" id="qnum"></span><span class="q-score" id="qscore">النتيجة: 0</span></div>
+    <div class="q-prog"><div class="q-prog-fill" id="qprog"></div></div>
+    <div class="q-question" id="qq"></div>
+    <div class="q-opts" id="qopts"></div>
+    <div class="q-fb" id="qfb"></div>
+    <div class="q-nav"><button class="btn-p" id="qnext" onclick="nextQ()" style="display:none;">التالي ←</button><button class="btn-g" onclick="restartQ()">🔄 من الأول</button></div>`;
+  loadQ();
+}
+
+// ══════════════════════
+// INIT
+// ══════════════════════
+renderGrid('bg', allTerms.basics);
+renderGrid('dg', allTerms.digital);
+renderGrid('mg', allTerms.mediabuying);
+renderKPIs();
+renderPlatforms();
+renderBizz();
+renderRoadmap();
+loadQ();
+</script>
+</body>
+</html>
